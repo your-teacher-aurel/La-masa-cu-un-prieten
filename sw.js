@@ -5,7 +5,7 @@
    Telefoanele vor descărca noua versiune și vor afișa „Versiune nouă · Reîncarcă”.
    Progresul cursantului (localStorage „lamasa-v1”) nu e atins de cache.
    ------------------------------------------------------------------ */
-const CACHE_VERSION = '2026-12-18-v1';
+const CACHE_VERSION = '2026-12-18-v2';
 
 const SHELL = 'lamasa-shell-' + CACHE_VERSION;   // pagina, manifestul, iconițele
 const IMG   = 'lamasa-img-'   + CACHE_VERSION;   // pozele din img/

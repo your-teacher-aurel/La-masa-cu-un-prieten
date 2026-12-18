@@ -913,16 +913,35 @@ let tt=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('o
 /* ===== vocea (TTS) cu egalizator; prietenul de la masă ascultă ===== */
 const synth='speechSynthesis' in window?window.speechSynthesis:null;
 let voice=null,ctts=null,spkTok=0;
-function pickVoice(){try{const vs=synth.getVoices();voice=vs.find(v=>/en[-_]GB/i.test(v.lang)&&/Google|Natural|Sonia|Libby|Serena|Daniel|Kate/i.test(v.name))||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){voice=null}}
-if(synth){pickVoice();synth.addEventListener?.('voiceschanged',pickVoice)}
+function pickVoice(){try{const vs=synth.getVoices()||[],L=v=>String(v.lang||'').replace('_','-');voice=vs.find(v=>/^en-GB/i.test(L(v))&&/Google|Natural|Sonia|Libby|Serena|Daniel|Kate|Martha|Arthur/i.test(v.name))||vs.find(v=>/^en-GB/i.test(L(v)))||vs.find(v=>/^en-US/i.test(L(v)))||vs.find(v=>/^en/i.test(L(v)))||null}catch(e){voice=null}}
+if(synth){pickVoice();synth.addEventListener?synth.addEventListener('voiceschanged',pickVoice):(synth.onvoiceschanged=pickVoice)}
 window.claude?.use?.('tts').then(t=>{ctts=t}).catch(()=>{});
+/* telefon: primul atingere „deblochează” vocea (iOS/Android cer un gest al utilizatorului) */
+let ttsUnlocked=false,curU=null;
+function ttsUnlock(){if(ttsUnlocked||!synth)return;ttsUnlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='en-GB';synth.speak(u);pickVoice()}catch(e){}}
+['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,ttsUnlock,{once:true,passive:true,capture:true}));
 function speaking(on,btn){document.querySelectorAll('.au.play,.wbtn.play').forEach(b=>b.classList.remove('play'));document.body.classList.toggle('spk',!!on);if(on&&btn)btn.classList.add('play')}
 function say(text,btn,rate){
  const t=plain(text).replace(/…/g,'...'),tok=++spkTok;
  const done=()=>{if(tok===spkTok)speaking(false)};
  return new Promise(res=>{
   if(synth&&!voice)pickVoice();
-  if(synth&&voice){try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=rate||.88;let fin=false;const end=()=>{if(fin)return;fin=true;done();res(tok===spkTok)};u.onend=u.onerror=end;setTimeout(end,1500+t.length*140);speaking(true,btn);synth.speak(u);return}catch(e){}}
+  /* vocea browserului: merge și fără o voce găsită în listă (pe Android lista vine goală) — atunci cerem doar limba en-GB */
+  if(synth&&(voice||!ctts)){try{
+   if(synth.speaking||synth.pending)synth.cancel();
+   try{synth.resume()}catch(e){}
+   const u=new SpeechSynthesisUtterance(t);curU=u;
+   if(voice){u.voice=voice;u.lang=String(voice.lang).replace('_','-')}else u.lang='en-GB';
+   u.rate=rate||.88;u.volume=1;
+   let fin=false,started=false;
+   const end=ok=>{if(fin)return;fin=true;curU=null;done();res(ok!==false&&tok===spkTok)};
+   u.onstart=()=>{started=true};
+   u.onend=()=>end(true);
+   u.onerror=e=>{const er=e&&e.error;if(er==='not-allowed'&&!say.na){say.na=1;toast('Atinge încă o dată butonul de ascultare ca să pornească vocea.')}end(er==='interrupted'||er==='canceled'?false:true)};
+   setTimeout(()=>end(true),2500+t.length*150);
+   /* dacă vocea nu pornește deloc (telefon fără voce engleză), anunțăm o singură dată */
+   setTimeout(()=>{if(!started&&!fin&&!synth.speaking&&!say.silent){say.silent=1;toast('Nu se aude? Verifică volumul (nu modul silențios) și ca telefonul să aibă vocea Google / engleză instalată.')}},1800);
+   speaking(true,btn);synth.speak(u);return}catch(e){}}
   if(ctts){speaking(true,btn);ctts.speak(t,{language:'en',rate:rate||.9}).then(()=>res(tok===spkTok)).catch(e=>{if(e&&e.code==='not_granted')ctts=null;res(false)}).finally(done);return}
   if(!say.warned){say.warned=1;toast('Browserul nu are o voce în engleză. Încearcă pagina în Chrome, Edge sau Safari.')}speaking(false);res(false)
  })
