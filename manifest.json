@@ -1,0 +1,37 @@
+{
+ "id": "./",
+ "name": "La masă cu un prieten",
+ "short_name": "La masă",
+ "description": "Engleză conversațională pentru adulți: Stația 0 și Orele 01–05 din Destinația 1, cu carduri, Matricea 3×3, capcane și ateliere.",
+ "lang": "ro",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f8f2e7",
+ "theme_color": "#1b365d",
+ "categories": [
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
