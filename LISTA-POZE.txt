@@ -1,0 +1,135 @@
+Pozele pe care le caută aplicația (din IMG_MAP). Pune-le în acest folder, exact cu aceste nume:
+litere mici, cratime, extensia .jpg. Pozele care lipsesc sunt înlocuite automat de ilustrații.
+
+--- Bannerul Traseului ---
+hero-banner.jpg                    · bannerul de pe Traseu
+
+--- Stația 0 ---
+well.jpg                           · Well…
+i-mean.jpg                         · I mean…
+you-know.jpg                       · You know…
+let-me-think.jpg                   · Let me think…
+how-do-you-say.jpg                 · How do you say…?
+one-moment-pls.jpg                 · One moment, please.
+i-think-so.jpg                     · I agree / I think so.
+i-agree.jpg                        · I agree / I think so.; I agree.
+no-problem.jpg                     · No problem!
+th.jpg                             · TH
+sh.jpg                             · SH
+ch.jpg                             · CH
+w.jpg                              · W
+e-mut.jpg                          · E mut
+
+--- Ora 01 ---
+7-persons.jpg                      · 7 pronume; I; you; he; she; it; we; they
+work.jpg                           · work
+live.jpg                           · live
+like.jpg                           · like
+want.jpg                           · want
+need.jpg                           · need
+help.jpg                           · help
+cook.jpg                           · cook
+play.jpg                           · play
+learn.jpg                          · learn
+visit.jpg                          · visit
+
+--- Ora 02 ---
+i-me-my.jpg                        · O persoană, trei forme; I · me · my
+you-you-your.jpg                   · you · you · your
+he-him-his.jpg                     · he · him · his
+she-her-hers.jpg                   · she · her · her
+it-it-its.jpg                      · it · it · its
+we-us-our.jpg                      · we · us · our
+they-them-their.jpg                · they · them · their
+what.jpg                           · What
+where.jpg                          · Where
+who.jpg                            · Who
+when.jpg                           · When
+why.jpg                            · Why
+how.jpg                            · How
+in.jpg                             · in
+from.jpg                           · from
+to.jpg                             · to
+go.jpg                             · go
+come.jpg                           · come
+
+--- Ora 03 ---
+be.jpg                             · be
+have.jpg                           · have
+do.jpg                             · do
+eat.jpg                            · eat
+drink.jpg                          · drink
+read.jpg                           · read
+listen.jpg                         · listen
+sleep.jpg                          · sleep
+ing-spelling.jpg                   · Cum scrii -ING; now; right now; at the moment
+what-are-you-doing.jpg             · What are you doing?
+now.jpg                            · now
+right-now.jpg                      · right now
+at-the-moment.jpg                  · at the moment
+
+--- Ora 04 ---
+greetings.jpg                      · Saluturi după ceas; Good morning; Good afternoon; Good evening; Good night; Hello; Hi; Goodbye; Bye; See you tomorrow
+how-are-you.jpg                    · How are you?; Fine, thanks. And you?
+nice-to-meet-you.jpg               · Nice to meet you.; What’s your name?
+magic-words.jpg                    · Cuvintele magice; please; thank you; you’re welcome; sorry; excuse me
+jobs.jpg                           · What do you do?; a teacher; a doctor; a nurse; a driver; a student; an engineer; a manager; a cook; a waiter; a builder; a lawyer; an accountant
+workplaces.jpg                     · Where do you work?
+numbers.jpg                        · Numere 1–60
+age.jpg                            · How old are you?
+good-morning.jpg                   · Good morning
+good-afternoon.jpg                 · Good afternoon
+good-evening.jpg                   · Good evening
+good-night.jpg                     · Good night
+hello.jpg                          · Hello
+hi.jpg                             · Hi
+goodbye.jpg                        · Goodbye
+bye.jpg                            · Bye
+see-you-tomorrow.jpg               · See you tomorrow
+fine-thanks-and-you.jpg            · Fine, thanks. And you?
+what-s-your-name.jpg               · What’s your name?
+please.jpg                         · please
+thank-you.jpg                      · thank you
+you-re-welcome.jpg                 · you’re welcome
+sorry.jpg                          · sorry
+excuse-me.jpg                      · excuse me
+a-teacher.jpg                      · a teacher
+a-doctor.jpg                       · a doctor
+a-nurse.jpg                        · a nurse
+a-driver.jpg                       · a driver
+a-student.jpg                      · a student
+an-engineer.jpg                    · an engineer
+a-manager.jpg                      · a manager
+a-cook.jpg                         · a cook
+a-waiter.jpg                       · a waiter
+a-builder.jpg                      · a builder
+a-lawyer.jpg                       · a lawyer
+an-accountant.jpg                  · an accountant
+
+--- Ora 05 ---
+big-small.jpg                      · big · small; big; small
+old-new.jpg                        · old · new; old; new
+cheap-expensive.jpg                · cheap · expensive; cheap; expensive
+hot-cold.jpg                       · hot · cold; hot; cold
+good-bad.jpg                       · good · bad; good; bad
+easy-difficult.jpg                 · easy · difficult; easy; difficult
+comparisons.jpg                    · mai … decât · cel mai …; than; better · the best; worse · the worst
+at-on-in.jpg                       · at · on · in
+ago.jpg                            · ago; two days ago; a year ago
+big.jpg                            · big
+small.jpg                          · small
+old.jpg                            · old
+new.jpg                            · new
+cheap.jpg                          · cheap
+expensive.jpg                      · expensive
+hot.jpg                            · hot
+cold.jpg                           · cold
+good.jpg                           · good
+bad.jpg                            · bad
+easy.jpg                           · easy
+difficult.jpg                      · difficult
+than.jpg                           · than
+better-the-best.jpg                · better · the best
+worse-the-worst.jpg                · worse · the worst
+two-days-ago.jpg                   · two days ago
+a-year-ago.jpg                     · a year ago
