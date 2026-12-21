@@ -225,6 +225,7 @@ main{padding-top:22px;padding-bottom:40px}
 <button class="tab" role="tab" data-tab="cards" id="tab-cards"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="15" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Carduri<span class="lk"></span></button>
 <button class="tab" role="tab" data-tab="traps" id="tab-traps"><svg class="ic" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>Capcane<span class="lk"></span></button>
 <button class="tab" role="tab" data-tab="ws" id="tab-ws"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>Ateliere &amp; Voce<span class="lk"></span></button>
+<button class="tab" role="tab" data-tab="texts" id="tab-texts"><svg class="ic" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Texte<span class="lk"></span></button>
 </div></nav>
 
 <style>
@@ -788,6 +789,7 @@ kbd{font:700 12px var(--fb);padding:2px 7px;border-radius:6px;border:1px solid v
 <section class="view" id="v-cards" role="tabpanel" aria-labelledby="tab-cards" hidden></section>
 <section class="view" id="v-traps" role="tabpanel" aria-labelledby="tab-traps" hidden></section>
 <section class="view" id="v-ws" role="tabpanel" aria-labelledby="tab-ws" hidden></section>
+<section class="view" id="v-texts" role="tabpanel" aria-labelledby="tab-texts" hidden></section>
 </main>
 
 <style>
@@ -832,6 +834,112 @@ body.teacher .pwab{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 46px)
 <canvas id="cf" aria-hidden="true"></canvas>
 <div class="sheet" id="pk" role="dialog" aria-modal="true" aria-label="Hărțile mele de buzunar"><div><div class="shd"><h3>Hărțile mele de buzunar</h3><div class="acts" id="pkacts"></div></div><div class="shb" id="pkb"></div></div></div>
 <div id="print"></div>
+<style>
+/* ===== TEXTE: galerie de coperte verticale ===== */
+.tgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(196px,42vw),1fr));gap:clamp(12px,2.4vw,22px)}
+.tgrid>li{display:flex}
+.tcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;width:100%;border-radius:20px;background:var(--card);box-shadow:var(--sh);overflow:hidden;transition:transform .18s,box-shadow .18s;text-align:start;color:var(--ink)}
+:where(:root[data-theme=light]) .tcard{border:var(--card-edge)}
+@media (prefers-color-scheme:light){:where(:root:not([data-theme=dark])) .tcard{border:var(--card-edge)}}
+.tcard:not(.soon):hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 2px 4px rgb(27 36 48/.08),0 16px 34px rgb(27 36 48/.16)}
+.tcard:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.tcard.lock .tcw{filter:grayscale(.55) brightness(.92)}
+.tcw{position:relative;display:block}
+.pic.tcov{aspect-ratio:3/4;border-radius:0;background:var(--card2)}
+.pic.tcov>svg.tcs{width:100%;height:100%;display:block}
+.pic.tcov.sm{border-radius:14px;box-shadow:var(--sh)}
+.tlvl{position:absolute;top:10px;left:10px;padding:3px 10px;border-radius:999px;background:rgb(255 253 249/.92);color:#1b365d;font:800 12.5px/1.4 var(--fh);letter-spacing:.04em;box-shadow:0 2px 8px rgb(0 0 0/.12)}
+.tlvl.in{position:static;display:inline-block;background:var(--navyb);color:#fff;box-shadow:none}
+.tlk,.tok{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgb(255 253 249/.92);color:#5d6774;box-shadow:0 2px 8px rgb(0 0 0/.12)}
+.tok{background:var(--teal);color:#fff}.tlk .ic,.tok .ic{width:16px;height:16px}.tok .ic{stroke-width:3}
+.tcap{display:grid;gap:4px;padding:12px 14px 14px;flex:1;align-content:start}
+.tles{display:inline-block;justify-self:start;font:700 11.5px/1.4 var(--fh);letter-spacing:.06em;text-transform:uppercase;color:light-dark(#be185d,#f9a8d4);background:light-dark(#fde7f1,#3a1528);padding:2px 9px;border-radius:999px}
+.tles.demo{color:light-dark(#92400e,#fcd34d);background:var(--amb2);text-transform:none;letter-spacing:0}
+.tti{font-family:var(--fh);font-size:16.5px;line-height:1.25;color:var(--navy)}
+.tro{font-size:14px;color:var(--mute);line-height:1.35}
+.tst{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:700;font-size:13px;color:var(--mute)}
+.tst .ic{width:15px;height:15px}.tst.go{color:var(--amt)}.tst.ok{color:var(--tlt)}
+.tbar{display:block;height:6px;border-radius:99px;background:var(--nw);overflow:hidden;margin-top:4px}.tbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--amb),var(--teal));transition:width .4s}
+.tcard.soon{cursor:default;box-shadow:none;background:transparent;border:2px dashed var(--line)}
+.tsn{display:grid!important;place-items:center;align-content:center;gap:8px;color:var(--mute);background:repeating-linear-gradient(135deg,var(--card2) 0 12px,transparent 12px 24px)!important}
+.tsn .ic{width:40px;height:40px;stroke-width:1.6}.tsn b{font-family:var(--fh)}
+.tcard.soon .tti{color:var(--mute);font-size:15px}
+.twl{padding:16px 18px;display:grid;gap:10px;margin-top:20px}
+.twl h3{font-size:18px;display:flex;align-items:center;gap:8px}.twl h3 .ic{color:var(--amb);width:20px;height:20px}
+.twl p{margin:0;font-size:14px}
+.twchips{display:flex;flex-wrap:wrap;gap:8px}
+.twchip{display:inline-flex;align-items:center;gap:8px;padding:5px 6px 5px 6px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.twchip b{display:block;font-size:15px;line-height:1.2}.twchip small{display:block;font-size:12.5px;color:var(--mute);line-height:1.25}
+.twdel{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:20px;line-height:1;flex:none}
+.twdel:hover{background:var(--crb);color:var(--crt)}
+
+/* ===== TEXTE: cititorul ===== */
+.trd{display:grid;gap:16px}
+.trd.bar{padding-bottom:230px}
+.trtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill.go{background:var(--amb2);color:var(--amt)}.pill.ok{background:var(--tlb);color:var(--tlt)}
+.pill .ic{width:15px;height:15px}
+.trh{display:grid;grid-template-columns:clamp(84px,20vw,150px) minmax(0,1fr);grid-template-areas:"c t" "c a";gap:10px clamp(14px,2.6vw,24px);align-items:center;padding:clamp(14px,2.6vw,22px)}
+.trc{grid-area:c}.trt{grid-area:t;align-self:end}.trha{grid-area:a;align-self:start}
+.trt{display:grid;gap:6px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.trt h2{font-size:clamp(22px,3.4vw,31px);color:var(--navy);line-height:1.15}
+.trt .tro{font-size:16px;margin:0}
+.tleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;font-size:13.5px;color:var(--mute);align-items:center}
+.tleg>span{display:inline-flex;align-items:center;gap:6px}
+.tleg .tw{pointer-events:none;font-size:13.5px;font-weight:700;padding:0 4px}
+.trx{padding:clamp(14px,3vw,30px) clamp(12px,3vw,32px);display:grid;gap:clamp(10px,2vw,16px)}
+.tpar{display:grid;grid-template-columns:26px minmax(0,1fr) 42px;gap:10px;align-items:start;padding:6px 6px 6px 0;border-radius:14px;transition:background .25s}
+.tpar.rd{background:color-mix(in srgb,var(--tlb) 60%,transparent)}
+.tpn{width:26px;height:26px;margin-top:6px;border-radius:8px;display:grid;place-items:center;background:var(--tint);color:var(--navy);font:800 13px/1 var(--fh)}
+.tpar p{margin:0;font-size:clamp(17.5px,2.2vw,19.5px);line-height:1.95;color:var(--ink)}
+.tg{white-space:nowrap}
+.tw{all:unset;cursor:pointer;border-radius:6px;padding:0 1px;margin:0 -1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .12s,color .12s}
+.tw:hover{background:var(--tint)}
+.tw:focus-visible{outline:2.5px solid var(--navy);outline-offset:1px}
+.tw.ta{text-decoration:underline 2px color-mix(in srgb,var(--teal) 70%,transparent);text-underline-offset:5px}
+.tw.tx{text-decoration:underline 2px dotted var(--amb);text-underline-offset:5px}
+.tw.tn{background:var(--amb2);box-shadow:0 0 0 1px color-mix(in srgb,var(--amb) 40%,transparent) inset}
+.tw.on{background:var(--navyb);color:#fff;text-decoration-color:transparent;box-shadow:none}
+.trk{padding:0;overflow:hidden}
+.trk summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:14px 18px;font:700 15.5px var(--fh);color:var(--navy)}
+.trk summary::-webkit-details-marker{display:none}
+.trk summary::after{content:"＋";margin-left:auto;color:var(--mute)}.trk[open] summary::after{content:"－"}
+.trkb{padding:0 18px 16px;display:grid;gap:10px}
+.trkb h4{font-size:14px;color:var(--mute);margin-top:4px}
+.trkb .chip{min-height:36px;padding:0 12px;font-size:14px}.trkb .chip small{font-weight:500;color:var(--mute)}
+.trq{padding:clamp(14px,2.6vw,22px);display:grid;gap:12px}
+.trqh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.trqh h3{font-size:19px;display:flex;align-items:center;gap:8px}
+.tqo{display:grid;gap:10px}
+.tqa{font-size:15px}
+/* bara discretă cu traducerea */
+.twb{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:47;width:min(640px,calc(100% - 20px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px rgb(27 36 48/.24);padding:12px 14px 14px;display:grid;gap:6px;animation:up .22s cubic-bezier(.2,.8,.2,1)}
+.twh{display:flex;align-items:flex-start;gap:8px}
+.twhw{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:36px}
+.twe{font:800 clamp(20px,3vw,24px)/1.15 var(--fh);color:var(--navy)}
+.twpr{font-size:15px;color:var(--mute);font-weight:600}
+.twc{font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);padding:1px 8px;border-radius:999px;text-transform:lowercase}
+.twx{width:36px;height:36px;border:0;border-radius:50%;background:var(--tint);color:var(--navy);font-size:22px;line-height:1;display:grid;place-items:center;flex:none}
+.twro{margin:0;font-size:18.5px;font-weight:700}
+.twn{margin:0;font-size:14px;color:var(--mute);line-height:1.45}
+.twa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:2px}
+.twnew .ic{width:16px;height:16px}
+.twnew[aria-pressed=true]{background:var(--amb);border-color:var(--amb);color:#1d2633}
+.twt{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.twt.ta{background:var(--tlb);color:var(--tlt)}.twt.tx{background:var(--amb2);color:var(--amt)}
+body.teacher .twb{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 44px)}
+@media(max-width:620px){
+ .tabs .wrap{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .tab{font-size:11px}
+ .tpar{grid-template-columns:minmax(0,1fr) 38px;gap:6px}.tpn{display:none}
+ .tpar .au{width:38px;height:38px}
+ .trh{grid-template-areas:"c t" "a a"}.trc{align-self:start}.trt{align-self:center}
+ .trha .btn{flex:1}
+}
+@media(max-width:380px){.tab{font-size:10.5px}}
+@media print{.twb{display:none}}
+</style>
 <script>
 {
 /* ===== utilitare ===== */
@@ -1015,7 +1123,8 @@ const fresh=()=>({v:1,theme:null,snd:true,xp:0,tab:'route',open:null,once:{},
  traps:{},
  ws:{done:{},cur:null},
  rec:{tpl:'h01',days:{},note:{}},
- mx:{p:'he',v:'work',wh:'',comp:true,g:null,gs:0,gn:0,gw:false,ghint:true}
+ mx:{p:'he',v:'work',wh:'',comp:true,g:null,gs:0,gn:0,gw:false,ghint:true},
+ texts:{},words:{},txo:null
 });
 let saveT=0;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},120)}
@@ -1274,7 +1383,7 @@ const H03={id:'h03',num:3,kind:'hour',title:'Be, Have, Do și -ING',short:'Cei 3
    note:'Asculți ceva → {v:listen} {r:to}: listen to music, listen to me.'},
   {id:'sleep',k:'gen',en:'sleep',pr:'sliip',ro:'a dormi',ill:'r_sleep',alt:['Chiar acum','sleeping','sliipin'],extra:'Chiar acum: sleeping [sliipin]',
    ex:[['{p:I} {v:sleep} a lot.','Dorm mult. (în general)','În general',1],['{p:She} {a:is} {v:sleep}{x:ing}.','Ea doarme (acum).','Chiar acum',2],['{a:Is} {p:he} {v:sleep}{x:ing}?','Doarme (acum)?','Întrebare',3]]},
-  {id:'ingrule',k:'gen',img:'ing-spelling',en:'Cum scrii -ING',nosay:1,card:false,ro:'be + verb-ing · se citește scurt, [in], cu n nazal',ill:'r_ingrule',
+  {id:'ingrule',k:'gen',en:'Cum scrii -ING',nosay:1,card:false,ro:'be + verb-ing · se citește scurt, [in], cu n nazal',ill:'r_ingrule',
    groups:[['1 · Simplu: + ing',[['work → working','uărkin','','working'],['cook → cooking','cukin','','cooking'],['play → playing','pleiin','','playing'],['learn → learning','lărnin','','learning']]],
     ['2 · Verb cu -e: pierde -e',[['make → making','meikin','','making'],['write → writing','raitin','','writing'],['live → living','livin','','living'],['come → coming','camin','','coming']]],
     ['3 · Scurt: dublează litera',[['run → running','ranin','','running'],['sit → sitting','sitin','','sitting'],['swim → swimming','suimin','','swimming']]],
@@ -1372,7 +1481,7 @@ const H04={id:'h04',num:4,kind:'hour',title:'Saluturi, profesii și prezentarea 
  rule:'Politețea e jumătate din conversație: un please și un thank you deschid orice ușă.',
  ef:'Ascultare la masă: English File Beginner 1A „Nice to meet you”, p. 6, video „In a coffee shop”. Acasă: 6A „Old friends?”, p. 36 (video); Practical English 1, p. 10.',
  pieces:[
-  {id:'greet',k:'gen',img:'greetings',en:'Saluturi după ceas',nosay:1,card:false,ro:'salutul zilei depinde de ceas',ill:'g_clock',
+  {id:'greet',k:'gen',en:'Saluturi după ceas',nosay:1,card:false,ro:'salutul zilei depinde de ceas',ill:'g_clock',
    rows:[['Good morning','gud mornin','dimineața · 5:00–12:00','','Good morning! Coffee, please.','Bună dimineața! O cafea, te rog.'],['Good afternoon','gud aftărnuun','după-amiaza · 12:00–18:00','','Good afternoon! How are you?','Bună ziua! Ce mai faci?'],['Good evening','gud iivnin','seara, la sosire · 18:00–22:00','','Good evening! Nice to meet you.','Bună seara! Mă bucur să te cunosc.'],['Good night','gud nait','la culcare / plecare · după ~22:00','','Good night! See you tomorrow.','Noapte bună! Ne vedem mâine.']],
    groups:[['Oricând',[['Hello','helou','salut','','Hello! I’m Ana.','Salut! Sunt Ana.'],['Hi','hai','salut (familiar)','','Hi! How are you?','Salut! Ce mai faci?']]],['La despărțire',[['Goodbye','gudbai','la revedere','','Goodbye! Thank you!','La revedere! Mulțumesc!'],['Bye','bai','pa','','Bye! See you!','Pa! Ne vedem!'],['See you tomorrow','sii iu tumorou','ne vedem mâine','','Bye! See you tomorrow!','Pa! Ne vedem mâine!']]]],
    note:'Good evening spui când ajungi seara; Good night spui doar când pleci sau mergi la culcare.'},
@@ -1383,22 +1492,22 @@ const H04={id:'h04',num:4,kind:'hour',title:'Saluturi, profesii și prezentarea 
   {id:'meet',k:'gen',en:'Nice to meet you.',pr:'nais tu miit iu',ro:'Mă bucur să te cunosc.',ill:'g_meet',cols:'w',
    rows:[['Nice to meet you, too.','','Și mie. (Mă bucur și eu.)'],['What’s your name?','uots iur neim','Cum te cheamă?','','What’s your name? — My name is Ana.','Cum te cheamă? — Mă numesc Ana.'],['My name is Ana.','','Numele meu e Ana.'],['I’m Ana.','','Sunt Ana.']],
    ex:[['Nice to meet you.','Mă bucur să te cunosc.','A'],['Nice to meet you, too.','Și mie.','B'],['{w:What’s} {s:your} name? — {s:My} name {v:is} Ana.','Cum te cheamă? — Mă numesc Ana.','A · B']]},
-  {id:'magic',k:'gen',img:'magic-words',en:'Cuvintele magice',nosay:1,card:false,ro:'cinci cuvinte care deschid orice ușă',ill:'g_magic',
+  {id:'magic',k:'gen',en:'Cuvintele magice',nosay:1,card:false,ro:'cinci cuvinte care deschid orice ușă',ill:'g_magic',
    rows:[['please','pliiz','te rog','','Coffee, please.','O cafea, te rog.'],['thank you','thank iu','mulțumesc','','Thank you!','Mulțumesc!'],['you’re welcome','iur uelcăm','cu plăcere','','Thank you! — You’re welcome.','Mulțumesc! — Cu plăcere.'],['sorry','sori','scuze (am greșit)','','Sorry!','Scuze!'],['excuse me','ecskiuz mi','mă scuzați','','Excuse me, where is Ana?','Mă scuzați, unde e Ana?']],
    tips:[['Good night nu e salut','✗ Good night! (la 19:00, când ajungi)','✓ Good evening!'],['Please și thank you: des','În engleză apar în aproape orice cerere:','Coffee, please. · Can I have a coffee, please?']]},
-  {id:'jobs',k:'gen',img:'jobs',en:'What do you do?',ro:'Ce meserie ai?',ill:'g_jobs',
+  {id:'jobs',k:'gen',en:'What do you do?',ro:'Ce meserie ai?',ill:'g_jobs',
    rows:[['a teacher','ă tiiciăr','profesor','','I’m a teacher.','Sunt profesor.'],['a doctor','ă doctăr','medic','','She’s a doctor.','Ea e medic.'],['a nurse','ă nărs','asistent(ă)','','I’m a nurse.','Sunt asistentă.'],['a driver','ă draivăr','șofer','','He’s a driver.','El e șofer.'],['a student','ă stiudănt','student','','I’m a student.','Sunt student.'],['an engineer','ăn endjiniăr','inginer','','She’s an engineer.','Ea e inginer.'],['a manager','ă manidjăr','manager','','I’m a manager.','Sunt manager.'],['a cook','ă cuk','bucătar','','He’s a cook.','El e bucătar.'],['a waiter','ă ueităr','ospătar','','I’m a waiter.','Sunt ospătar.'],['a builder','ă bildăr','constructor','','He’s a builder.','El e constructor.'],['a lawyer','ă loiăr','avocat','','She’s a lawyer.','Ea e avocat.'],['an accountant','ăn ăcauntănt','contabil','','I’m an accountant.','Sunt contabil.']],
    ex:[['{w:What} {a:do} {p:you} {v:do}?','Ce meserie ai?','Întrebare'],['{p:I’m} a nurse.','Sunt asistentă.','Răspuns'],['{p:I’m} a student. · {p:I} {a:don’t} {v:work}.','Sunt student. · Nu lucrez.','Nu lucrezi?']],
    tips:[['A sau an?','an înaintea unui sunet de vocală: an engineer, an office.','a în rest: a teacher, a hospital. Asculți sunetul, nu litera.']],
    note:'Pilonul do lucrează de două ori: primul {a:do} ajută, al doilea {v:do} face. Răspunzi cu be + a / an.'},
-  {id:'places',k:'gen',img:'workplaces',en:'Where do you work?',ro:'Unde lucrezi?',ill:'g_places',
+  {id:'places',k:'gen',en:'Where do you work?',ro:'Unde lucrezi?',ill:'g_places',
    rows:[['in a school','','într-o școală'],['in a hospital','','într-un spital'],['in an office','','într-un birou'],['in a shop','','într-un magazin'],['in a restaurant','','într-un restaurant'],['in a bank','','într-o bancă']],
    ex:[['{w:Where} {a:do} {p:you} {v:work}?','Unde lucrezi?','Întrebare'],['{p:I} {v:work} {r:in} a hospital.','Lucrez într-un spital.','Răspuns'],['{p:She} {v:work}{x:s} {r:in} a bank.','Ea lucrează la o bancă.','He / She']],
    note:'Unde lucrezi spui cu {r:in} (îl știi din Ora 02). Cu he / she, verbul primește -s: {p:she} {v:work}{x:s}.'},
-  {id:'numbers',k:'gen',img:'numbers',en:'Numere 1–60',nosay:1,card:false,ro:'pentru vârstă, oră și numere de telefon',ill:'g_numbers',cols:'s',
+  {id:'numbers',k:'gen',en:'Numere 1–60',nosay:1,card:false,ro:'pentru vârstă, oră și numere de telefon',ill:'g_numbers',cols:'s',
    rows:[['1 · one','uan','','one'],['2 · two','tu','','two'],['3 · three','thrii','','three'],['4 · four','for','','four'],['5 · five','faiv','','five'],['6 · six','siks','','six'],['7 · seven','sevăn','','seven'],['8 · eight','eit','','eight'],['9 · nine','nain','','nine'],['10 · ten','ten','','ten'],['11 · eleven','ilevăn','','eleven'],['12 · twelve','tuelv','','twelve'],['20 · twenty','tuenti','','twenty'],['30 · thirty','thârti','','thirty'],['40 · forty','forti','','forty'],['50 · fifty','fifti','','fifty'],['60 · sixty','siksti','','sixty']],
    note:'35 = thirty-five: zecile, o cratimă, apoi unitatea. 48 = forty-eight.'},
-  {id:'age',k:'gen',img:'age',en:'How old are you?',ro:'Câți ani ai?',ill:'g_age',cols:'w',
+  {id:'age',k:'gen',card:false,en:'How old are you?',ro:'Câți ani ai?',ill:'g_age',cols:'w',
    rows:[['I’m 35.','aim thârti-faiv','Am 35 de ani.','I’m thirty-five.']],
    ex:[['{w:How} old {v:are} {p:you}?','Câți ani ai?','Întrebare'],['{p:I} {v:am} 35.','Am 35 de ani.','Răspuns'],['{p:She} {v:is} 40.','Ea are 40 de ani.','He / She']],
    tips:[['Vârsta merge cu be','✗ I have 35 years.','✓ I am 35.']]}
@@ -1881,17 +1990,17 @@ const IMG_MAP={
  'h02-from':['from'],'h02-to':['to'],'h02-go':['go'],'h02-come':['come'],
  /* Ora 03 */
  'h03-be':['be'],'h03-have':['have'],'h03-do':['do'],'h03-eat':['eat'],'h03-drink':['drink'],
- 'h03-read':['read'],'h03-listen':['listen'],'h03-sleep':['sleep'],'h03-ingrule':['ing-spelling'],'h03-doing':['what-are-you-doing'],
- 'h03-ingrule-now':['now','ing-spelling'],'h03-ingrule-right-now':['right-now','ing-spelling'],'h03-ingrule-at-the-moment':['at-the-moment','ing-spelling'],
+ 'h03-read':['read'],'h03-listen':['listen'],'h03-sleep':['sleep'],'h03-ingrule':['what-are-you-doing'],'h03-doing':['what-are-you-doing'],
+ 'h03-ingrule-now':['now'],'h03-ingrule-right-now':['right-now'],'h03-ingrule-at-the-moment':['at-the-moment'],
  /* Ora 04 */
- 'h04-greet':['greetings'],'h04-howare':['how-are-you'],'h04-meet':['nice-to-meet-you'],'h04-magic':['magic-words'],'h04-jobs':['jobs'],
- 'h04-places':['workplaces'],'h04-numbers':['numbers'],'h04-age':['age'],'h04-greet-good-morning':['good-morning','greetings'],'h04-greet-good-afternoon':['good-afternoon','greetings'],
- 'h04-greet-good-evening':['good-evening','greetings'],'h04-greet-good-night':['good-night','greetings'],'h04-greet-hello':['hello','greetings'],'h04-greet-hi':['hi','greetings'],'h04-greet-goodbye':['goodbye','greetings'],
- 'h04-greet-bye':['bye','greetings'],'h04-greet-see-you-tomorrow':['see-you-tomorrow','greetings'],'h04-howare-fine-thanks-and-you':['fine-thanks-and-you','how-are-you'],'h04-meet-what-s-your-name':['what-s-your-name','nice-to-meet-you'],'h04-magic-please':['please','magic-words'],
- 'h04-magic-thank-you':['thank-you','magic-words'],'h04-magic-you-re-welcome':['you-re-welcome','magic-words'],'h04-magic-sorry':['sorry','magic-words'],'h04-magic-excuse-me':['excuse-me','magic-words'],'h04-jobs-a-teacher':['a-teacher','jobs'],
- 'h04-jobs-a-doctor':['a-doctor','jobs'],'h04-jobs-a-nurse':['a-nurse','jobs'],'h04-jobs-a-driver':['a-driver','jobs'],'h04-jobs-a-student':['a-student','jobs'],'h04-jobs-an-engineer':['an-engineer','jobs'],
- 'h04-jobs-a-manager':['a-manager','jobs'],'h04-jobs-a-cook':['a-cook','jobs'],'h04-jobs-a-waiter':['a-waiter','jobs'],'h04-jobs-a-builder':['a-builder','jobs'],'h04-jobs-a-lawyer':['a-lawyer','jobs'],
- 'h04-jobs-an-accountant':['an-accountant','jobs'],
+ 'h04-greet':['good-morning'],'h04-howare':['how-are-you'],'h04-meet':['nice-to-meet-you'],'h04-magic':['please'],'h04-jobs':['a-teacher'],
+ 'h04-places':['a-nurse'],'h04-greet-good-morning':['good-morning'],'h04-greet-good-afternoon':['good-afternoon'],
+ 'h04-greet-good-evening':['good-evening'],'h04-greet-good-night':['good-night'],'h04-greet-goodbye':['goodbye'],
+ 'h04-greet-see-you-tomorrow':['see-you-tomorrow'],'h04-magic-please':['please'],
+ 'h04-magic-thank-you':['thank-you'],'h04-magic-you-re-welcome':['you-re-welcome'],'h04-magic-sorry':['sorry'],'h04-magic-excuse-me':['excuse-me'],'h04-jobs-a-teacher':['a-teacher'],
+ 'h04-jobs-a-doctor':['a-doctor'],'h04-jobs-a-nurse':['a-nurse'],'h04-jobs-a-driver':['a-driver'],'h04-jobs-a-student':['a-student'],'h04-jobs-an-engineer':['an-engineer'],
+ 'h04-jobs-a-manager':['a-manager'],'h04-jobs-a-cook':['a-cook'],'h04-jobs-a-waiter':['a-waiter'],'h04-jobs-a-builder':['a-builder'],'h04-jobs-a-lawyer':['a-lawyer'],
+ 'h04-jobs-an-accountant':['an-accountant'],
  /* Ora 05 */
  'h05-bigsmall':['big-small'],'h05-oldnew':['old-new'],'h05-cheapexp':['cheap-expensive'],'h05-hotcold':['hot-cold'],'h05-goodbad':['good-bad'],
  'h05-easydiff':['easy-difficult'],'h05-compare':['comparisons'],'h05-time':['at-on-in'],'h05-ago':['ago'],'h05-bigsmall-big':['big','big-small'],
@@ -1919,10 +2028,12 @@ const VOCAB=[];
  const h2=HOURS[2],fam=h2.pieces[0],TRX={I:'{p:You} {v:help} {o:me}. · {s:my} coffee',you:'{p:I} {v:help} {o:you}. · {s:your} coffee',he:'{p:I} {v:help} {o:him}. · {s:his} coffee',she:'{p:I} {v:help} {o:her}. · {s:her} coffee',it:'{p:I} {v:need} {o:it}. · {s:its} milk',we:'{p:They} {v:help} {o:us}. · {s:our} friend',they:'{p:We} {v:help} {o:them}. · {s:their} coffee'};
  fam.rows.forEach(r=>{const en=`${r[0]} · ${r[3]} · ${r[6]}`;VOCAB.push({id:'h02-f-'+r[0],h:'h02',en,say:`${r[0]}... ${r[3]}... ${r[6]}`,pr:`${r[1]} · ${r[4]} · ${r[7]}`,ro:`${r[2]} · ${r[5]} · ${r[8]}`,ex:TRX[r[0]],exro:'subiect · obiect · posesiv',img:[],ill:fam.ill})});
  h2.pieces.filter(p=>p.k!='fam').forEach(p=>VOCAB.push({id:'h02-'+p.id,h:'h02',en:p.en,pr:p.pr,ro:p.ro,ex:p.ex[0][0],exro:p.ex[0][1],img:[],ill:p.ill}));
+ /* carduri scoase (fără poză, redundante; rândurile rămân în lecție) */
+ const NOCARD=new Set(['h04-greet-hello','h04-greet-hi','h04-greet-bye','h04-howare-fine-thanks-and-you','h04-meet-what-s-your-name']);
  /* Orele 03–05: piesa (dacă nu e card:false) + rândurile cu exemplu + cardurile suplimentare */
  HOURS.forEach(h=>(h.pieces||[]).filter(p=>p.k=='gen').forEach(p=>{
   if(p.card!==false){const e=p.ex&&p.ex[0];VOCAB.push({id:h.id+'-'+p.id,h:h.id,en:p.en,say:p.say,pr:p.pr||'',ro:p.ro,extra:p.extra,ex:e?e[0]:'',exro:e?e[1]:'',img:[],ill:p.ill})}
-  const rc=r=>{if(!r[4])return;const id=h.id+'-'+p.id+'-'+slug(r[0]);if(VOCAB.some(w=>w.id==id))return;VOCAB.push({id,h:h.id,en:r[0],say:r[3]||undefined,pr:r[1]||'',ro:r[2],ex:r[4],exro:r[5]||'',img:[],ill:p.ill})};
+  const rc=r=>{if(!r[4])return;const id=h.id+'-'+p.id+'-'+slug(r[0]);if(NOCARD.has(id)||VOCAB.some(w=>w.id==id))return;VOCAB.push({id,h:h.id,en:r[0],say:r[3]||undefined,pr:r[1]||'',ro:r[2],ex:r[4],exro:r[5]||'',img:[],ill:p.ill})};
   (p.rows||[]).forEach(rc);(p.groups||[]).forEach(g=>g[1].forEach(rc));(p.cards||[]).forEach(rc);
  }));
  /* sursa unică: fiecare card ia cheile din IMG_MAP, după id */
@@ -1948,7 +2059,7 @@ function HP(id){
 }
 const points=()=>HOURS.filter(h=>h.kind=='hour'&&passed(h.id)).length;
 const tabOpen=t=>t=='route'||teacher||real();
-const TABN={route:'Traseu',mx:'Matricea 3×3',cards:'Carduri',traps:'Capcane',ws:'Ateliere & Voce'};
+const TABN={route:'Traseu',mx:'Matricea 3×3',cards:'Carduri',traps:'Capcane',ws:'Ateliere & Voce',texts:'Texte'};
 const pad=n=>String(n).padStart(2,'0');
 const hName=h=>h.kind=='station'?'Stația 0':'Ora '+pad(h.num);
 const seedShuf=(a,seed)=>{let x=0;for(const c of String(seed))x=(x*31+c.charCodeAt(0))>>>0;const r=()=>(x=(x*1103515245+12345)>>>0)/4294967296;a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1970,11 +2081,12 @@ function paintTabs(){
 function show(t,quiet){
  if(!tabOpen(t)){if(!quiet){sfx('wrong');react(hm(),'encourage',null,1700);toast(`Trece Test-minutul Orei 01 ca să deschizi „${TABN[t]}”.`)}if(S.tab&&tabOpen(S.tab))return;t='route'}
  if(S.tab=='ws'&&t!='ws')recStop(true);
+ if(S.tab=='texts'&&t!='texts'){TXV.sel=null;stopSay()}
  S.tab=t;paintTabs();
  for(const s of document.querySelectorAll('.view'))s.hidden=s.id!='v-'+t;
  render();save();
 }
-function render(){({route:drawRoute,mx:drawMx,cards:drawCards,traps:drawTraps,ws:drawWS})[S.tab]()}
+function render(){({route:drawRoute,mx:drawMx,cards:drawCards,traps:drawTraps,ws:drawWS,texts:drawTexts})[S.tab]()}
 function refresh(){drawHeader();paintTabs();render()}
 
 /* ===== TRASEU ===== */
@@ -2672,6 +2784,458 @@ addEventListener('beforeprint',()=>{$('print').innerHTML=pkPrintBody()});
 
 /* ===== Mod Ghid, resetare ===== */
 function setTeacher(on){teacher=on;TMS=null;for(const k in TMP)delete TMP[k];REV=null;sfx(on?'correct':'flip');toast(on?'Mod Ghid pornit: stațiile și tab-urile sunt deschise temporar. Progresul real rămâne neschimbat.':'Mod Ghid oprit.');if(!tabOpen(S.tab))S.tab='route';if(S.open&&!isOpen(S.open))S.open=null;refresh()}
+/* ===================================================================
+   TEXTE · povești scurte după fiecare oră, cu fiecare cuvânt clicabil
+   - galeria de coperte verticale (catalog), apoi cititorul dedicat
+   - WORD_GLOSSARY: dicționarul local (engleză → română + formă de bază / notă)
+   - „Cuvânt nou” și progresul se salvează în lamasa-v1 (S.texts, S.words)
+   =================================================================== */
+const TEXTS=[{
+ id:'txt-04',afterHour:4,level:'A2',
+ title:'Coffee, Notes, and New Beginnings',
+ titleRo:'Cafea, notițe și începuturi noi',
+ /* coperta: întâi animația .gif, apoi poza .jpg; dacă lipsesc amândouă, rămâne ilustrația desenată */
+ cover:['img/reading-04.gif','img/reading-04-cover.jpg'],
+ paragraphs:[
+  'Good morning! At the moment, Elena and David are sitting at a small table near a bakery window. Two months ago, they decided to learn English together for fifteen minutes a day. At first, they felt nervous, so they kept a pocket notebook with pronouns, verbs, questions, and polite phrases.',
+  'Elena is a teacher, and David is an engineer. Because they have different schedules, they meet on Tuesdays and Thursdays before work. They usually eat a warm croissant and drink espresso while they read short dialogues out loud. "Excuse me, how do you say îndoială in English?" David asks. Elena smiles, listens carefully, and says, "Well, doubt—and no problem!"',
+  'Right now, David is pointing at a page about where people live and work. "I want to visit London next autumn," he says. "I need to practice my prepositions—in, from, and to—so I don\'t get lost." Elena nods: "I think so. Let\'s check his notes and her vocabulary list too. If we help each other, we can go from beginner mistakes to real confidence."',
+  'Before they leave, a friendly waiter brings their bill. "Thank you so much for the advice," David says. "You\'re welcome! See you tomorrow," Elena replies, already thinking about their next conversation.'
+ ],
+ anchors:['learn','pronouns','verbs','questions','a teacher','an engineer','meet','they','eat','drink','read','listen','how do you say','no problem','right now','at the moment','where','live','work','want','visit','in','from','to','i think so','his','her','help','go','thank you',"you're welcome",'see you tomorrow'],
+ a2Extensions:['schedule','nervous','confident','advice','bill','autumn','mistake','dialogue'],
+ glossary:{
+  'good morning':'bună dimineața','at the moment':'în acest moment','sitting':'stând / așezați','bakery':'brutărie / patiserie',
+  'decided':'au decis','learn':'a învăța','nervous':'emoționați / nervoși','pocket notebook':'carnețel de buzunar',
+  'pronouns':'pronume','verbs':'verbe','questions':'întrebări','polite phrases':'expresii politicoase',
+  'a teacher':'un profesor / o profesoară','an engineer':'un inginer / o ingineră','schedule':'program / orar','meet':'a se întâlni',
+  'eat':'a mânca','drink':'a bea','read':'a citi','dialogues':'dialoguri','out loud':'cu voce tare',
+  'excuse me':'scuză-mă / mă scuzați','how do you say':'cum se spune','doubt':'îndoială','no problem':'nicio problemă',
+  'right now':'chiar acum','pointing':'arătând cu degetul','where':'unde','live':'a locui','work':'a munci / a lucra',
+  'want':'a vrea / a dori','visit':'a vizita','autumn':'toamnă','need':'a avea nevoie','prepositions':'prepoziții',
+  'in':'în / la','from':'din / de la','to':'spre / la / către','get lost':'a se rătăci','i think so':'cred că da / așa cred',
+  'his':'lui / al său','her':'ei / al ei','vocabulary list':'listă de vocabular','help':'a ajuta','go':'a merge / a trece',
+  'mistakes':'greșeli','confidence':'încredere','leave':'a pleca','waiter':'chelner / ospătar','bill':'nota de plată',
+  'thank you':'mulțumesc','advice':'sfat',"you're welcome":'cu plăcere','see you tomorrow':'pe mâine / ne vedem mâine',
+  'conversation':'conversație'
+ },
+ questions:[
+  {id:'q1',type:'mcq',q:'How long do Elena and David study English each day?',o:['One hour','Fifteen minutes','Only on weekends'],a:1,why:'Paragraful 1: „for fifteen minutes a day” = timp de cincisprezece minute pe zi.'},
+  {id:'q2',type:'mcq',q:'What are their jobs?',o:['Elena is a doctor and David is a manager.','Elena is a teacher and David is an engineer.','Elena is a nurse and David is a cook.'],a:1,why:'Paragraful 2: „Elena is a teacher, and David is an engineer.” Observă an înaintea lui engineer: sunet de vocală.'},
+  {id:'q3',type:'mcq',q:'What is David doing right now in the story?',o:['Sleeping at home','Pointing at a page about where people live and work','Paying the waiter'],a:1,why:'Paragraful 3: „Right now, David is pointing at a page…” · is + verb-ING = chiar acum.'},
+  {id:'q4',type:'mcq',q:'Why does David want to practice in, from, and to?',o:['Because he wants to write a book','Because he wants to visit London and not get lost','Because he has an exam tomorrow'],a:1,why:'Paragraful 3: „I want to visit London next autumn… so I don’t get lost.”'},
+  {id:'q5',type:'open',q:'Ce expresie folosește David pentru a cere o traducere?',ref:'Excuse me, how do you say ... in English?',why:'E expresia-ancoră din Stația 0: o folosești oricând îți lipsește un cuvânt.'}
+ ]
+}];
+
+/* ===== dicționarul local: cheia e scrisă cu litere mici; apostroful drept (') =====
+   ro = traducerea · pr = pronunția aproximativă · c = felul cuvântului · b = forma de bază · n = notă · f = familia (pentru marcaje) */
+const WORD_GLOSSARY={
+ /* expresii */
+ 'good morning':{ro:'bună dimineața',pr:'gud mornin',c:'x',n:'salutul de dimineață (5:00–12:00) · Ora 04'},
+ 'at the moment':{ro:'în acest moment',pr:'at thă moumănt',c:'x',n:'semnal pentru -ING: Elena and David are sitting · Ora 03'},
+ 'two months ago':{ro:'acum două luni',pr:'tu manths ăgou',c:'x',n:'ago vine după perioadă: two months ago = acum două luni'},
+ 'a day':{ro:'pe zi',pr:'ă dei',c:'x',n:'fifteen minutes a day = cincisprezece minute pe zi'},
+ 'at first':{ro:'la început',pr:'at fărst',c:'x'},
+ 'pocket notebook':{ro:'carnețel de buzunar',pr:'pokit noutbuk',c:'n'},
+ 'polite phrases':{ro:'expresii politicoase',pr:'pălait freiziz',c:'x'},
+ 'a teacher':{ro:'un profesor / o profesoară',pr:'ă tiiciăr',c:'x',n:'meseria se spune cu a: I’m a teacher · Ora 04'},
+ 'an engineer':{ro:'un inginer / o ingineră',pr:'ăn endjiniăr',c:'x',n:'an, pentru că engineer începe cu sunet de vocală · Ora 04'},
+ 'out loud':{ro:'cu voce tare',pr:'aut laud',c:'x'},
+ 'excuse me':{ro:'scuză-mă / mă scuzați',pr:'ecskiuz mi',c:'x',n:'cuvânt magic: deschide politicos o întrebare · Ora 04'},
+ 'how do you say':{ro:'cum se spune',pr:'hau du iu sei',c:'x',n:'expresia-ancoră din Stația 0: How do you say … in English?'},
+ 'no problem':{ro:'nicio problemă',pr:'nou problăm',c:'x',n:'expresie din Stația 0'},
+ 'right now':{ro:'chiar acum',pr:'rait nau',c:'x',n:'semnal pentru -ING: David is pointing · Ora 03'},
+ 'get lost':{ro:'a se rătăci',pr:'get lost',c:'x',n:'so I don’t get lost = ca să nu mă rătăcesc'},
+ 'i think so':{ro:'cred că da / așa cred',pr:'ai think sou',c:'x',n:'expresie din Stația 0, bună pentru a fi de acord'},
+ 'vocabulary list':{ro:'listă de vocabular',pr:'văkabiulări list',c:'n'},
+ 'each other':{ro:'unul pe altul / reciproc',pr:'iici adhăr',c:'x',n:'help each other = a se ajuta unul pe altul'},
+ 'thank you':{ro:'mulțumesc',pr:'thank iu',c:'x',n:'cuvânt magic · Ora 04'},
+ 'so much':{ro:'foarte mult',pr:'sou maci',c:'x',n:'Thank you so much = Mulțumesc foarte mult'},
+ "you're welcome":{ro:'cu plăcere',pr:'iur uelcăm',c:'x',b:'you are welcome',n:'răspunsul la Thank you · Ora 04'},
+ 'see you tomorrow':{ro:'pe mâine / ne vedem mâine',pr:'sii iu tumorou',c:'x',n:'la despărțire · Ora 04'},
+ "let's":{ro:'hai să',pr:'lets',c:'x',b:'let us',n:'Let’s check = hai să verificăm'},
+ /* pronume și posesive (Orele 01–02) */
+ 'i':{ro:'eu',pr:'ai',c:'p',n:'I se scrie mereu cu literă mare · Ora 01'},
+ 'you':{ro:'tu / dumneavoastră',pr:'iu',c:'p',n:'Ora 01'},
+ 'he':{ro:'el',pr:'hi',c:'p',n:'Ora 01'},
+ 'we':{ro:'noi',pr:'uii',c:'p',n:'Ora 01'},
+ 'they':{ro:'ei / ele',pr:'dhei',c:'p',n:'pronume-subiect · Ora 01'},
+ 'my':{ro:'meu / mea / mei',pr:'mai',c:'s',n:'posesiv: I → my · Ora 02'},
+ 'his':{ro:'lui / al său',pr:'hiz',c:'s',n:'posesiv: he → his · Ora 02'},
+ 'her':{ro:'ei / al ei',pr:'hăr',c:'s',n:'posesiv: she → her · Ora 02'},
+ 'their':{ro:'lor',pr:'dheăr',c:'s',n:'posesiv: they → their · Ora 02'},
+ /* verbe */
+ 'is':{ro:'este / e',pr:'iz',c:'v',b:'be',n:'he / she / it is · Ora 03'},
+ 'are':{ro:'sunt / sunteți',pr:'ar',c:'v',b:'be',n:'we / you / they are · Ora 03'},
+ 'sitting':{ro:'stând / așezați',pr:'sitin',c:'v',b:'sit',n:'sit → sitting: t se dublează · are sitting = stau (chiar acum) · Ora 03'},
+ 'decided':{ro:'au decis',pr:'disaidid',c:'v',b:'decide',n:'trecut regulat: decide + -d · Ora 01'},
+ 'learn':{ro:'a învăța',pr:'lărn',c:'v',n:'Ora 01'},
+ 'felt':{ro:'se simțeau',pr:'felt',c:'v',b:'feel',n:'trecut neregulat: feel → felt'},
+ 'kept':{ro:'au ținut / păstrau',pr:'kept',c:'v',b:'keep',n:'trecut neregulat: keep → kept'},
+ 'have':{ro:'a avea',pr:'hav',c:'v',n:'they have = ei au · Ora 03'},
+ 'meet':{ro:'a se întâlni',pr:'miit',c:'v'},
+ 'work':{ro:'a munci / a lucra',pr:'uărk',c:'v',n:'aici și substantiv: before work = înainte de serviciu · Ora 01'},
+ 'eat':{ro:'a mânca',pr:'iit',c:'v',n:'Ora 03'},
+ 'drink':{ro:'a bea',pr:'drink',c:'v',n:'Ora 03'},
+ 'read':{ro:'a citi',pr:'riid',c:'v',n:'Ora 03'},
+ 'asks':{ro:'întreabă',pr:'asks',c:'v',b:'ask',n:'he / she + -s: David asks'},
+ 'smiles':{ro:'zâmbește',pr:'smailz',c:'v',b:'smile',n:'he / she + -s'},
+ 'listens':{ro:'ascultă',pr:'lisănz',c:'v',b:'listen',n:'he / she + -s · t din listen nu se pronunță · Ora 03'},
+ 'says':{ro:'spune',pr:'sez',c:'v',b:'say',n:'atenție: says se citește [sez]'},
+ 'pointing':{ro:'arătând cu degetul',pr:'pointin',c:'v',b:'point',n:'is pointing at = arată spre (chiar acum)'},
+ 'live':{ro:'a locui',pr:'liv',c:'v',n:'Ora 01'},
+ 'want':{ro:'a vrea / a dori',pr:'uont',c:'v',n:'want rămâne fără -ING · Ora 01'},
+ 'visit':{ro:'a vizita',pr:'vizit',c:'v',n:'Ora 01'},
+ 'need':{ro:'a avea nevoie',pr:'niid',c:'v',n:'Ora 01'},
+ 'practice':{ro:'a exersa',pr:'praktis',c:'v'},
+ "don't":{ro:'nu (+ verb)',pr:'dount',c:'h',b:'do not',n:'I don’t get lost = nu mă rătăcesc · Ora 01'},
+ 'get':{ro:'a ajunge / a obține',pr:'get',c:'v'},
+ 'nods':{ro:'dă din cap (aprobă)',pr:'nodz',c:'v',b:'nod'},
+ 'think':{ro:'a crede / a se gândi',pr:'think',c:'v'},
+ 'check':{ro:'a verifica',pr:'cek',c:'v'},
+ 'help':{ro:'a ajuta',pr:'help',c:'v',n:'Ora 01'},
+ 'can':{ro:'a putea',pr:'kan',c:'h',n:'can + verb: we can go = putem trece'},
+ 'go':{ro:'a merge / a trece',pr:'gou',c:'v',n:'Ora 02'},
+ 'leave':{ro:'a pleca',pr:'liiv',c:'v'},
+ 'brings':{ro:'aduce',pr:'bringz',c:'v',b:'bring',n:'he / she + -s'},
+ 'replies':{ro:'răspunde',pr:'riplaiz',c:'v',b:'reply',n:'y → ies: reply → replies'},
+ 'thinking':{ro:'gândindu-se',pr:'thinkin',c:'v',b:'think'},
+ /* substantive */
+ 'table':{ro:'masă',pr:'teibăl',c:'n'},
+ 'bakery':{ro:'brutărie / patiserie',pr:'beikări',c:'n'},
+ 'window':{ro:'fereastră / vitrină',pr:'uindou',c:'n'},
+ 'months':{ro:'luni (perioade de timp)',pr:'manths',c:'n',b:'month'},
+ 'english':{ro:'engleză (limba engleză)',pr:'ingliș',c:'n',n:'limbile se scriu cu literă mare: English'},
+ 'minutes':{ro:'minute',pr:'minits',c:'n',b:'minute'},
+ 'day':{ro:'zi',pr:'dei',c:'n'},
+ 'pocket':{ro:'buzunar',pr:'pokit',c:'n'},
+ 'notebook':{ro:'caiet / carnețel',pr:'noutbuk',c:'n'},
+ 'pronouns':{ro:'pronume',pr:'prounaunz',c:'n',b:'pronoun',n:'Ora 01'},
+ 'verbs':{ro:'verbe',pr:'vărbz',c:'n',b:'verb',n:'Ora 01'},
+ 'questions':{ro:'întrebări',pr:'kuesciănz',c:'n',b:'question',n:'Ora 02'},
+ 'phrases':{ro:'expresii',pr:'freiziz',c:'n',b:'phrase'},
+ 'teacher':{ro:'profesor / profesoară',pr:'tiiciăr',c:'n'},
+ 'engineer':{ro:'inginer / ingineră',pr:'endjiniăr',c:'n'},
+ 'schedules':{ro:'programe / orare',pr:'șediulz',c:'n',b:'schedule',n:'în engleza americană: [skedjulz]'},
+ 'schedule':{ro:'program / orar',pr:'șediul',c:'n'},
+ 'tuesdays':{ro:'marțea (în fiecare marți)',pr:'tiuzdeiz',c:'n',b:'Tuesday',n:'zilele se scriu cu literă mare · on Tuesdays = marțea'},
+ 'thursdays':{ro:'joia (în fiecare joi)',pr:'thărzdeiz',c:'n',b:'Thursday',n:'on Thursdays = joia'},
+ 'croissant':{ro:'croissant / corn',pr:'kruasan',c:'n'},
+ 'espresso':{ro:'espresso',pr:'espresou',c:'n'},
+ 'dialogues':{ro:'dialoguri',pr:'daiălogz',c:'n',b:'dialogue'},
+ 'dialogue':{ro:'dialog',pr:'daiălog',c:'n'},
+ 'doubt':{ro:'îndoială',pr:'daut',c:'n',n:'b-ul nu se pronunță'},
+ 'page':{ro:'pagină',pr:'peidj',c:'n'},
+ 'people':{ro:'oameni',pr:'piipăl',c:'n',b:'person',n:'plural neregulat: a person → people'},
+ 'autumn':{ro:'toamnă',pr:'otăm',c:'n',n:'n-ul final nu se pronunță'},
+ 'prepositions':{ro:'prepoziții',pr:'prepăzișănz',c:'n',b:'preposition',n:'in, from, to · Ora 02'},
+ 'notes':{ro:'notițe',pr:'nouts',c:'n',b:'note'},
+ 'vocabulary':{ro:'vocabular',pr:'văkabiulări',c:'n'},
+ 'list':{ro:'listă',pr:'list',c:'n'},
+ 'beginner':{ro:'începător',pr:'biginăr',c:'n',n:'beginner mistakes = greșeli de începător'},
+ 'mistakes':{ro:'greșeli',pr:'misteiks',c:'n',b:'mistake'},
+ 'mistake':{ro:'greșeală',pr:'misteik',c:'n'},
+ 'confidence':{ro:'încredere',pr:'konfidăns',c:'n',f:'confident',n:'din aceeași familie: confident = încrezător'},
+ 'confident':{ro:'încrezător',pr:'konfidănt',c:'j'},
+ 'waiter':{ro:'chelner / ospătar',pr:'ueităr',c:'n'},
+ 'bill':{ro:'nota de plată',pr:'bil',c:'n'},
+ 'advice':{ro:'sfat',pr:'ădvais',c:'n',n:'nu are plural: the advice, some advice'},
+ 'conversation':{ro:'conversație',pr:'convărseișăn',c:'n'},
+ 'elena':{ro:'Elena (nume)',pr:'elena',c:'N'},
+ 'david':{ro:'David (nume)',pr:'deivid',c:'N'},
+ 'london':{ro:'Londra',pr:'landăn',c:'N'},
+ 'îndoială':{ro:'cuvânt în limba română',pr:'',c:'ro',n:'David întreabă cum se spune în engleză. Răspunsul Elenei: doubt.'},
+ /* adjective */
+ 'small':{ro:'mic / mică',pr:'smool',c:'j',n:'Ora 05'},
+ 'nervous':{ro:'emoționați / nervoși',pr:'nărvăs',c:'j'},
+ 'polite':{ro:'politicos / politicoasă',pr:'pălait',c:'j'},
+ 'different':{ro:'diferit / diferite',pr:'difrănt',c:'j'},
+ 'warm':{ro:'cald / caldă',pr:'uorm',c:'j'},
+ 'short':{ro:'scurt / scurte',pr:'șort',c:'j'},
+ 'next':{ro:'următor / viitor',pr:'nekst',c:'j',n:'next autumn = toamna viitoare · next conversation = următoarea conversație'},
+ 'lost':{ro:'pierdut / rătăcit',pr:'lost',c:'j'},
+ 'real':{ro:'adevărat / real',pr:'riăl',c:'j'},
+ 'friendly':{ro:'prietenos',pr:'frendli',c:'j'},
+ /* adverbe, numerale, legături */
+ 'ago':{ro:'în urmă',pr:'ăgou',c:'d',n:'Ora 05'},
+ 'together':{ro:'împreună',pr:'tăgedhăr',c:'d'},
+ 'usually':{ro:'de obicei',pr:'iujuăli',c:'d'},
+ 'carefully':{ro:'atent / cu grijă',pr:'keărfăli',c:'d'},
+ 'too':{ro:'și / de asemenea',pr:'tu',c:'d',n:'stă la sfârșitul propoziției: her vocabulary list too'},
+ 'already':{ro:'deja',pr:'olredi',c:'d'},
+ 'well':{ro:'păi / ei bine',pr:'uel',c:'x',n:'îți cumpără timp să te gândești · Stația 0'},
+ 'two':{ro:'doi / două',pr:'tu',c:'m'},
+ 'fifteen':{ro:'cincisprezece',pr:'fiftiin',c:'m',n:'Ora 04'},
+ 'first':{ro:'primul / întâi',pr:'fărst',c:'m'},
+ 'a':{ro:'un / o',pr:'ă',c:'a',n:'a înaintea unui sunet de consoană: a table, a teacher · Ora 04'},
+ 'an':{ro:'un / o',pr:'ăn',c:'a',n:'an înaintea unui sunet de vocală: an engineer · Ora 04'},
+ 'the':{ro:'articolul hotărât (-ul, -a)',pr:'thă',c:'a',n:'the advice = sfatul'},
+ 'and':{ro:'și',pr:'ănd',c:'c'},
+ 'so':{ro:'așa că / deci',pr:'sou',c:'c'},
+ 'because':{ro:'pentru că / deoarece',pr:'bicoz',c:'c'},
+ 'while':{ro:'în timp ce',pr:'uail',c:'c'},
+ 'if':{ro:'dacă',pr:'if',c:'c'},
+ 'at':{ro:'la',pr:'at',c:'r',n:'at a table = la o masă'},
+ 'near':{ro:'lângă / aproape de',pr:'niăr',c:'r'},
+ 'to':{ro:'spre / la / către',pr:'tu',c:'r',n:'to + verb = a …: to learn, to visit, to practice · Ora 02'},
+ 'for':{ro:'pentru / timp de',pr:'for',c:'r',n:'for fifteen minutes = timp de cincisprezece minute'},
+ 'with':{ro:'cu',pr:'uidh',c:'r'},
+ 'on':{ro:'pe / în (zile)',pr:'on',c:'r',n:'on + ziua: on Tuesdays = marțea · Ora 05'},
+ 'before':{ro:'înainte de',pr:'bifor',c:'r'},
+ 'in':{ro:'în / la',pr:'in',c:'r',n:'in English = în engleză · Ora 02'},
+ 'from':{ro:'din / de la',pr:'from',c:'r',n:'from beginner mistakes to real confidence = de la … la … · Ora 02'},
+ 'about':{ro:'despre',pr:'ăbaut',c:'r'},
+ 'where':{ro:'unde',pr:'ueăr',c:'w',n:'cuvânt de întrebare · Ora 02'}
+};
+const TXC={x:['expresie','--teal'],v:['verb','--gv'],h:['verb ajutător','--ga'],p:['pronume','--gp'],s:['posesiv','--gs'],r:['prepoziție','--gr'],w:['cuvânt de întrebare','--gw'],j:['adjectiv','--gj'],n:['substantiv','--navy'],N:['nume propriu','--mute'],d:['adverb','--amt'],m:['numeral','--amt'],a:['articol','--mute'],c:['cuvânt de legătură','--mute'],ro:['în română','--mute']};
+/* forme neregulate, pentru căutarea formei de bază */
+const TX_IRR={felt:'feel',kept:'keep',said:'say',went:'go',had:'have',did:'do',was:'be',were:'be',am:'be',people:'person',brought:'bring',thought:'think',got:'get',left:'leave',made:'make',came:'come',saw:'see',ate:'eat',drank:'drink',met:'meet',read:'read',children:'child',men:'man',women:'woman'};
+
+/* ===== utilitare ===== */
+const txKey=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").trim();
+const txHour=t=>'h'+pad(t.afterHour);
+const txReal=t=>passed(txHour(t));
+const txOpen=t=>{const h=HO(txHour(t));return !!h&&!h.soon&&(teacher||txReal(t))};
+const TXT=id=>TEXTS.find(t=>t.id==id);
+/* în Mod Ghid, un text încă închis de fapt nu scrie în progresul real */
+function TXB(t){if(!t||txReal(t))return S;if(!TMP.__tx)TMP.__tx={texts:{},words:{}};return TMP.__tx}
+function TXP(t){const B=TXB(t);if(!B.texts)B.texts={};if(!B.texts[t.id])B.texts[t.id]={seen:false,a:{},ok:{},q5:null,done:false,best:0};return B.texts[t.id]}
+const txWords=t=>{const B=TXB(t);if(!B.words)B.words={};return B.words};
+const TXV={sel:null,fx:null,rd:-1};
+const TX_PROP=new Set(['english','tuesdays','thursdays','london','elena','david']);
+
+/* caută cuvântul: întâi exact, apoi forma de bază (singular, infinitiv, fără -s / -ed / -ing) */
+function txLook(k,t){
+ const G=(t&&t.glossary)||{};
+ const has=x=>G[x]!=null||!!WORD_GLOSSARY[x];
+ if(has(k))return {k};
+ const c=[];
+ if(TX_IRR[k])c.push(TX_IRR[k]);
+ if(k.endsWith("'s"))c.push(k.slice(0,-2));
+ if(k.endsWith('ies'))c.push(k.slice(0,-3)+'y');
+ if(k.endsWith('es'))c.push(k.slice(0,-2));
+ if(k.endsWith('s'))c.push(k.slice(0,-1));
+ if(k.endsWith('ied'))c.push(k.slice(0,-3)+'y');
+ if(k.endsWith('ed')){c.push(k.slice(0,-2),k.slice(0,-1));if(/(.)\1ed$/.test(k))c.push(k.slice(0,-3))}
+ if(k.endsWith('ing')){const s=k.slice(0,-3);c.push(s,s+'e');if(/(.)\1$/.test(s))c.push(s.slice(0,-1))}
+ if(k.endsWith('ly'))c.push(k.slice(0,-2));
+ for(const x of c)if(has(x))return {k:x,from:k};
+ return null;
+}
+function txEntry(k,t){
+ const L=txLook(k,t);if(!L)return null;
+ const W=WORD_GLOSSARY[L.k]||{},G=(t&&t.glossary)||{};
+ return Object.assign({},W,{key:L.k,from:L.from||null,ro:G[L.k]!=null?G[L.k]:W.ro});
+}
+/* marcaje: ancoră din Orele 01–04 sau extensie A2 (după cheie, formă de bază sau familie) */
+function txMark(k,t){
+ const e=txEntry(k,t),forms=[k];if(e){forms.push(e.key);if(e.b)forms.push(txKey(e.b));if(e.f)forms.push(e.f)}
+ if(!t._A){t._A=new Set(t.anchors.map(txKey));t._X=new Set(t.a2Extensions.map(txKey))}const A=t._A,X=t._X;
+ return forms.some(f=>A.has(f))?'ta':forms.some(f=>X.has(f))?'tx':'';
+}
+
+/* ===== parsare: fiecare cuvânt devine buton; expresiile din dicționar devin un singur buton ===== */
+const TX_WORD=/[A-Za-zÀ-ÖØ-öø-ÿĂăÂâÎîȘșȚțŞşŢţ]+(?:['’][A-Za-z]+)?/g;
+const TXPARSE={};
+function txParse(t){
+ if(TXPARSE[t.id])return TXPARSE[t.id];
+ const has=k=>t.glossary[k]!=null||!!WORD_GLOSSARY[k];
+ let n=0;
+ const out=t.paragraphs.map(par=>{
+  /* ghilimele tipografice și apostrof curbat la afișare */
+  let q=0;const disp=par.replace(/"/g,()=>(q++%2?'”':'“')).replace(/'/g,'’');
+  const toks=[];let last=0;
+  for(const m of disp.matchAll(TX_WORD)){if(m.index>last)toks.push({s:disp.slice(last,m.index)});toks.push({w:1,s:m[0]});last=m.index+m[0].length}
+  if(last<disp.length)toks.push({s:disp.slice(last)});
+  const res=[];
+  for(let i=0;i<toks.length;i++){
+   const tk=toks[i];if(!tk.w){res.push(tk);continue}
+   let best=null;
+   for(let len=4;len>=2&&!best;len--){
+    const parts=[tk.s];let j=i,ok=true;
+    for(let z=1;z<len;z++){const sp=toks[j+1],nw=toks[j+2];if(!sp||sp.w||sp.s!==' '||!nw||!nw.w){ok=false;break}parts.push(nw.s);j+=2}
+    if(ok){const k=txKey(parts.join(' '));if(has(k))best={k,s:toks.slice(i,j+1).map(x=>x.s).join(''),end:j}}
+   }
+   if(best){res.push({w:1,k:best.k,s:best.s,i:n++});i=best.end}
+   else res.push({w:1,k:txKey(tk.s),s:tk.s,i:n++});
+  }
+  return res;
+ });
+ return TXPARSE[t.id]=out;
+}
+
+/* ===== coperta: .gif → .jpg → ilustrația desenată ===== */
+const TXSVG={'txt-04':`<svg class="wil tcs" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="200" height="300" fill="#f4e6cf"/><circle cx="30" cy="70" r="64" fill="#9fd3c8" opacity=".35"/><circle cx="178" cy="44" r="54" fill="#f5d08a" opacity=".45"/><circle cx="168" cy="262" r="76" fill="#b0cee8" opacity=".32"/><circle cx="20" cy="250" r="50" fill="#f4c6ce" opacity=".3"/>
+<rect x="18" y="30" width="164" height="22" fill="#e11d48"/>${[0,1,2,3,4].map(i=>`<rect x="${34+i*32}" y="30" width="16" height="22" fill="#fff6e6"/>`).join('')}
+${Array.from({length:11},(_,i)=>`<circle cx="${26+i*15}" cy="52" r="7.5" fill="${i%2?'#fff6e6':'#e11d48'}"/>`).join('')}
+<rect x="30" y="64" width="140" height="122" rx="6" fill="#d7eaf1" stroke="#8b5e34" stroke-width="6"/><path d="M100 64v122M30 126h140" stroke="#8b5e34" stroke-width="4"/>
+<path d="M44 182 74 70M58 182 84 86" stroke="#fff" stroke-width="5" opacity=".45"/>
+<rect x="36" y="114" width="58" height="4" fill="#b07a4f"/><ellipse cx="52" cy="108" rx="11" ry="6" fill="#e0a458"/><path d="M48 104l2 8M53 103v9M58 104l-2 8" stroke="#b45309" stroke-width="1.3"/><ellipse cx="77" cy="109" rx="9" ry="5" fill="#d9944a"/>
+<rect x="106" y="114" width="58" height="4" fill="#b07a4f"/><path d="M114 113c2-9 16-9 18 0z" fill="#f59e0b"/><path d="M118 108l1.5 5M123 106v7M128 108l-1.5 5" stroke="#b45309" stroke-width="1.3"/><rect x="140" y="100" width="18" height="14" rx="3" fill="#f4c6ce"/><rect x="140" y="98" width="18" height="4" rx="2" fill="#fff"/>
+<rect x="108" y="150" width="14" height="30" rx="2" fill="#c2410c" opacity=".8"/><path d="M115 150c-8-8-4-18 0-22 4 4 8 14 0 22z" fill="#0d9488"/>
+<rect x="0" y="212" width="200" height="88" fill="#e9d3b4"/>
+<rect x="8" y="204" width="184" height="13" rx="6" fill="#b07a4f"/><rect x="8" y="204" width="184" height="4" rx="2" fill="#c98f60"/><rect x="92" y="217" width="16" height="62" fill="#8b5e34"/><rect x="68" y="276" width="64" height="7" rx="3.5" fill="#8b5e34"/>
+<path d="M68 203 100 196 132 203 100 207z" fill="#fffdf9" stroke="#c9b9a0" stroke-width="1.2"/><path d="M100 196v11" stroke="#c9b9a0" stroke-width="1.2"/><path d="M76 202l18-4M78 204l17-4M106 199l18 4M106 201l16 4" stroke="#94a3b8" stroke-width=".9"/>
+<ellipse cx="40" cy="204" rx="19" ry="3.4" fill="#e2e8f0"/><path d="M28 180h24v13a12 12 0 0 1-24 0z" fill="#e11d48"/><path d="M52 184h3a4.5 4.5 0 0 1 0 9h-3" stroke="#e11d48" stroke-width="3" fill="none"/>
+<ellipse cx="160" cy="204" rx="19" ry="3.4" fill="#e2e8f0"/><path d="M148 180h24v13a12 12 0 0 1-24 0z" fill="#0d9488"/><path d="M148 184h-3a4.5 4.5 0 0 0 0 9h3" stroke="#0d9488" stroke-width="3" fill="none"/>
+<path d="M36 175q-4-6 0-12M44 175q-4-6 0-12M156 175q-4-6 0-12M164 175q-4-6 0-12" stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</svg>`};
+function txCover(t,cls=''){
+ const svg=TXSVG[t.id]||TXSVG['txt-04'],us=(t.cover||[]).filter(u=>IMGS[u]!==false),u=us[0];
+ if(!u)return `<span class="pic tcov ${cls}" role="img" aria-label="Copertă: ${esc(t.title)}">${svg}</span>`;
+ return `<span class="pic tcov ${cls} ${IMGS[u]===true?'has':''}" role="img" aria-label="Copertă: ${esc(t.title)}">${svg}<img class="pimg" src="${u}" alt="" data-u="${u}" data-next="${us.slice(1).join('|')}" decoding="async" draggable="false"></span>`;
+}
+
+/* ===== progres ===== */
+const txAnswered=(t,P)=>t.questions.filter(q=>q.type=='open'?!!P.q5:P.a[q.id]!=null).length;
+function txStatus(t){
+ if(!txOpen(t))return {c:'lock',txt:`${I(IC.lock)} Se deschide după Ora ${pad(t.afterHour)}`,p:0};
+ const P=TXP(t),n=t.questions.length,a=txAnswered(t,P),m=t.questions.filter(q=>q.type=='mcq').length;
+ if(P.done)return {c:'done',txt:`${I(IC.chk)} Citit · ${P.best} / ${m} corecte`,p:1};
+ if(!P.seen&&!a)return {c:'new',txt:`Nou · ${n} întrebări`,p:0};
+ return {c:'go',txt:`În lucru · ${a} / ${n} răspunsuri`,p:a/n};
+}
+const TXSTC={lock:'',new:'',go:'go',done:'ok'};
+
+/* ===== galeria ===== */
+function drawTexts(){
+ const v=$('v-texts');if(!v)return;
+ if(S.txo){const t=TXT(S.txo);if(t&&txOpen(t)){drawReader(t);return}S.txo=null}
+ TXV.sel=null;
+ const all=TEXTS.map(t=>{const s=txStatus(t);return `<li><button class="tcard ${s.c}" data-act="txopen" data-id="${t.id}" aria-label="${esc(t.title)} · ${esc(t.titleRo)} · ${t.level} · După Ora ${pad(t.afterHour)}">
+<span class="tcw">${txCover(t)}<span class="tlvl">${esc(t.level)}</span>${s.c=='lock'?`<span class="tlk">${I(IC.lock)}</span>`:s.c=='done'?`<span class="tok">${I(IC.chk)}</span>`:''}</span>
+<span class="tcap"><small class="tles">După Ora ${pad(t.afterHour)}</small><b class="tti" lang="en">${esc(t.title)}</b><span class="tro">${esc(t.titleRo)}</span><span class="tst ${TXSTC[s.c]}">${s.txt}</span><span class="tbar" aria-hidden="true"><i style="width:${Math.round(s.p*100)}%"></i></span></span></button></li>`}).join('');
+ const soon=`<li><div class="tcard soon" aria-label="Următorul text vine în curând"><span class="tcw"><span class="pic tcov tsn">${I(IC.book)}<b>În curând</b></span></span><span class="tcap"><small class="tles">Următorul text</small><b class="tti">Câte o poveste nouă după fiecare oră</b><span class="tst">${I(IC.time)} În curând</span></span></div></li>`;
+ const W=Object.entries(S.words||{});
+ v.innerHTML=`<div class="vh"><div><h2>Texte</h2><p>Povești scurte, scrise cu cuvintele învățate la masă. Alege o copertă și atinge orice cuvânt ca să vezi traducerea.</p></div>${W.length?`<span class="pill">${I(IC.star)} ${W.length} ${W.length==1?'cuvânt nou':'cuvinte noi'}</span>`:''}</div>
+<ul class="tgrid" role="list">${all}${soon}</ul>
+${W.length?`<section class="card twl"><h3>${I(IC.star)} Cuvintele mele noi</h3><p class="mute">Le-ai marcat în texte. Atinge difuzorul ca să le asculți.</p><div class="twchips">${W.map(([k,w])=>txChip(k,w)).join('')}</div></section>`:''}`;
+}
+const txChip=(k,w)=>`<span class="twchip"><button class="au sm" data-say="${esc(w.en||k)}" aria-label="Ascultă: ${esc(w.en||k)}">${I(IC.spk)}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button><span><b lang="en">${esc(w.en||k)}</b><small>${esc(w.ro||'')}</small></span><button class="twdel" data-act="twdel" data-k="${esc(k)}" data-t="${esc(w.t||'')}" aria-label="Scoate „${esc(w.en||k)}” din cuvintele noi">×</button></span>`;
+
+/* ===== cititorul ===== */
+function drawReader(t){
+ const v=$('v-texts'),P=TXP(t),s=txStatus(t),W=txWords(t),parsed=txParse(t);
+ if(!P.seen){P.seen=true;save()}
+ const para=parsed.map((toks,pi)=>{
+  /* punctuația lipită de cuvânt (nowrap), ca să nu rămână singură la început de rând */
+  const btn=tk=>{const mk=txMark(tk.k,t),e=txEntry(tk.k,t),nw=W[e?e.key:tk.k]?' tn':'',on=TXV.sel&&TXV.sel.i===tk.i?' on':'';
+   return `<button type="button" class="tw ${mk}${nw}${on}" data-act="tw" data-k="${esc(tk.k)}" data-i="${tk.i}">${esc(tk.s)}</button>`};
+  let html='',pre='';
+  for(let j=0;j<toks.length;j++){const tk=toks[j];if(!tk.w)continue;
+   const nx=toks[j+1]&&!toks[j+1].w?toks[j+1].s:'',m=nx.match(/^(\S*)([\s\S]*?)(\S*)$/)||['','','',''];
+   let suf=m[1],mid=m[2],nxt=m[3];if(!/\s/.test(nx)){suf=nx;mid='';nxt=''}
+   html+=`<span class="tg">${esc(pre)}${btn(tk)}${esc(suf)}</span>${esc(mid)}`;pre=nxt;
+  }
+  if(toks[0]&&!toks[0].w)html=esc(toks[0].s)+html;
+  return `<div class="tpar${TXV.rd===pi?' rd':''}" data-p="${pi}"><span class="tpn" aria-hidden="true">${pi+1}</span><p lang="en">${html}</p>${auB(t.paragraphs[pi].replace(/"/g,''))}</div>`;
+ }).join('');
+ const chipsOf=list=>list.map(k=>{const e=txEntry(txKey(k),t);return `<button class="chip sm" data-act="tw" data-k="${esc(txKey(k))}" data-i="-1" lang="en">${esc(k)}${e&&e.ro?` <small>· ${esc(e.ro)}</small>`:''}</button>`}).join('');
+ v.innerHTML=`<div class="trd${TXV.sel?' bar':''}">
+<div class="trtop"><button class="btn ghost sm" data-act="txback">${I(IC.back)}Înapoi la Texte</button><span class="pill ${TXSTC[s.c]}">${s.txt}</span></div>
+<header class="card trh"><div class="trc">${txCover(t,'sm')}</div><div class="trt"><div class="tchips"><span class="tlvl in">${esc(t.level)}</span><span class="tles">După Ora ${pad(t.afterHour)}</span>${teacher&&!txReal(t)?'<span class="tles demo">Mod Ghid · progres temporar</span>':''}</div><h2 lang="en">${esc(t.title)}</h2><p class="tro">${esc(t.titleRo)}</p></div>
+<div class="acts trha"><button class="btn teal sm" data-act="txall">${I(IC.spk)}Ascultă tot textul</button><button class="btn ghost sm" data-act="txq">${I(IC.test)}La întrebări</button></div></header>
+<p class="tleg"><span><span class="tw ta">ancoră</span> ai învățat-o la Orele 01–04</span><span><span class="tw tx">A2</span> cuvânt nou, de nivel A2</span><span><span class="tw tn">★</span> marcat de tine</span><span>Atinge <b>orice</b> cuvânt pentru traducere.</span></p>
+<article class="card trx" aria-label="Textul: ${esc(t.title)}">${para}</article>
+<details class="card trk"><summary>${I(IC.book)} Cuvintele-cheie ale textului</summary><div class="trkb"><h4>Ancore din Orele 01–04 · ${t.anchors.length}</h4><div class="twchips">${chipsOf(t.anchors)}</div><h4>Extensii A2 · ${t.a2Extensions.length}</h4><div class="twchips">${chipsOf(t.a2Extensions)}</div></div></details>
+<div id="trmine">${txMine(t)}</div>
+<section class="card trq" id="trq"><div class="trqh"><h3>${I(IC.test)} Verifică-ți înțelegerea</h3>${txAnswered(t,P)?`<button class="btn ghost sm" data-act="txre">${I(IC.redo)}Reia întrebările</button>`:''}</div>
+${t.questions.map((q,i)=>txQ(t,P,q,i)).join('')}${P.done?txEnd(t,P):''}</section>
+${TXV.sel?txBar(t):''}
+</div>`;
+}
+function txMine(t){const mine=Object.entries(txWords(t)).filter(([k,w])=>w.t==t.id);return mine.length?`<section class="card twl"><h3>${I(IC.star)} Cuvintele mele noi din acest text · ${mine.length}</h3><div class="twchips">${mine.map(([k,w])=>txChip(k,w)).join('')}</div></section>`:''}
+function txQ(t,P,q,i){
+ const fx=TXV.fx&&TXV.fx.q==q.id?TXV.fx:null;
+ if(q.type=='open'){
+  const r=P.q5;
+  return `<div class="it ${r?(r.ok?'ok':'bad'):''}"><div class="q"><span class="n">${i+1}.</span>${esc(q.q)}</div>
+${r?`<div class="tqa"><span class="mute">Răspunsul tău:</span> <b lang="en">${esc(r.v||'—')}</b></div><div class="fb ${r.ok?'ok':'bad'}"><b>${r.ok?'Exact!':r.v?'Aproape.':'Răspunsul de referință:'}</b> <span lang="en">${esc(q.ref)}</span> ${esc(q.why)}</div>`
+ :`<div class="tqo"><input class="note2" id="tq5" type="text" lang="en" autocomplete="off" spellcheck="false" placeholder="Scrie expresia în engleză…" aria-label="Răspunsul tău în engleză"><div class="acts"><button class="btn sm" data-act="txo">${I(IC.chk)}Verifică</button><button class="btn ghost sm" data-act="txshow">${I(IC.eye)}Arată răspunsul</button></div></div>`}</div>`;
+ }
+ const v=P.a[q.id],d=v!=null;
+ return `<div class="it ${d?(v==q.a?'ok':'bad'):''}"><div class="q"><span class="n">${i+1}.</span><span lang="en">${esc(q.q)}</span></div><div class="opts col">${q.o.map((o,j)=>`<button class="opt ${d?(j==q.a?'ok':j==v?'bad':'dim'):''} ${fx&&fx.j==j?fx.c:''}" data-act="txa" data-q="${q.id}" data-j="${j}" ${d?'disabled':''}><span class="l">${'abc'[j]}</span><span lang="en">${esc(o)}</span></button>`).join('')}</div>${d?`<div class="fb ${v==q.a?'ok':'bad'}"><b>${v==q.a?'Corect!':'Nu chiar.'}</b> ${esc(q.why)}</div>`:''}</div>`;
+}
+function txEnd(t,P){
+ const m=t.questions.filter(q=>q.type=='mcq').length,c=t.questions.filter(q=>q.type=='mcq'&&P.a[q.id]==q.a).length;
+ return `<div class="wend"><h4>${I(IC.chk)} Ai terminat textul!</h4><p>${c} din ${m} răspunsuri corecte la prima încercare${P.q5&&P.q5.ok?', plus expresia corectă':''}. Citește-l încă o dată cu voce tare: e cel mai bun exercițiu de pronunție.</p><div class="acts"><button class="btn teal sm" data-act="txall">${I(IC.spk)}Ascultă din nou</button><button class="btn ghost sm" data-act="txback">${I(IC.back)}Înapoi la Texte</button></div></div>`;
+}
+/* bara discretă cu traducerea */
+function txBar(t){
+ const sel=TXV.sel,e=txEntry(sel.k,t),W=txWords(t),key=e?e.key:sel.k,isNew=!!W[key],mk=txMark(sel.k,t);
+ const shown=sel.s||sel.k;
+ if(!e)return `<div class="twb" id="twb" role="dialog" aria-label="Traducere: ${esc(shown)}"><div class="twh"><span class="twhw"><b class="twe" lang="en">${esc(shown)}</b></span>${auB(shown,'sm')}<button class="twx" data-act="twx" aria-label="Închide">×</button></div><p class="twro">Nu e încă în dicționarul local.</p><p class="twn">Ascultă-l și întreabă la masă: <i lang="en">How do you say „${esc(shown)}” in Romanian?</i></p></div>`;
+ const C=TXC[e.c]||['','--mute'];
+ return `<div class="twb" id="twb" role="dialog" aria-label="Traducere: ${esc(shown)}">
+<div class="twh"><span class="twhw"><b class="twe" lang="en">${esc(shown)}</b>${e.pr?`<span class="twpr">[${esc(e.pr)}]</span>`:''}${C[0]?`<span class="twc" style="--c:var(${C[1]})">${C[0]}</span>`:''}</span>${e.c!='ro'?auB(shown,'sm'):''}<button class="twx" data-act="twx" aria-label="Închide">×</button></div>
+<p class="twro">${esc(e.ro||'')}</p>
+${e.from||e.b||e.n?`<p class="twn">${e.from?`Forma de bază: <b lang="en">${esc(e.key)}</b>. `:e.b?`Forma de bază: <b lang="en">${esc(e.b)}</b>. `:''}${e.n?esc(cap(e.n)):''}</p>`:''}
+<div class="twa">${e.c!='ro'?`<button class="chip twnew" data-act="twnew" aria-pressed="${isNew}">${I(IC.star)}${isNew?'Cuvânt nou · salvat':'Cuvânt nou'}</button>`:''}${mk=='ta'?'<span class="twt ta">Ancoră · Orele 01–04</span>':mk=='tx'?'<span class="twt tx">Extensie A2</span>':''}</div></div>`;
+}
+function txRedraw(){const t=TXT(S.txo);if(!t)return;const d=document.querySelector('.trk'),dOpen=d&&d.open,inp=$('tq5'),iv=inp?inp.value:null,ae=document.activeElement,fq=ae&&ae.dataset?ae.dataset.act:null;
+ keepY(()=>drawReader(t));
+ if(dOpen)document.querySelector('.trk')?.setAttribute('open','');const ni=$('tq5');if(ni&&iv)ni.value=iv;if(fq=='tw'&&TXV.sel)document.querySelector(`.tw[data-i="${TXV.sel.i}"]`)?.focus({preventScroll:true})}
+/* bara și marcajele se schimbă pe loc: nu se pierde ce ai scris, nici locul din text */
+function txPaint(){const t=TXT(S.txo),R=document.querySelector('.trd');if(!t||!R){txRedraw();return}
+ const W=txWords(t);
+ R.querySelectorAll('.trx .tw').forEach(b=>{const k=b.dataset.k,e=txEntry(k,t);b.classList.toggle('on',!!TXV.sel&&TXV.sel.i===+b.dataset.i);b.classList.toggle('tn',!!W[e?e.key:k])});
+ $('twb')?.remove();R.classList.toggle('bar',!!TXV.sel);if(TXV.sel)R.insertAdjacentHTML('beforeend',txBar(t));
+ const m=$('trmine');if(m)m.innerHTML=txMine(t);
+ /* dacă bara acoperă cuvântul atins, derulăm puțin ca să rămână vizibil deasupra ei */
+ const bar=$('twb'),w=TXV.sel&&TXV.sel.i>=0?R.querySelector(`.tw[data-i="${TXV.sel.i}"]`):null;
+ if(bar&&w){const top=innerHeight-(parseFloat(getComputedStyle(bar).bottom)||12)-bar.offsetHeight,wr=w.getBoundingClientRect();if(wr.bottom>top-10)scrollBy({top:wr.bottom-top+28,behavior:RMQ.matches?'auto':'smooth'})}
+}
+/* citește paragrafele pe rând, cu paragraful curent evidențiat */
+async function txSayAll(t){
+ stopSay();const tok=spkTok;
+ for(let i=0;i<t.paragraphs.length;i++){
+  document.querySelectorAll('.tpar.rd').forEach(x=>x.classList.remove('rd'));
+  const p=document.querySelector(`.tpar[data-p="${i}"]`);TXV.rd=i;if(p){p.classList.add('rd');if(i)p.scrollIntoView?.({block:'nearest',behavior:RMQ.matches?'auto':'smooth'})}
+  const ok=await say(t.paragraphs[i].replace(/"/g,''),p&&p.querySelector('.au'));
+  if(!ok||spkTok!==tok+i+1)break;
+  await new Promise(r=>setTimeout(r,350));
+ }
+ TXV.rd=-1;document.querySelectorAll('.tpar.rd').forEach(x=>x.classList.remove('rd'));
+}
+function txFinish(t,P){
+ if(P.done)return;
+ if(t.questions.every(q=>q.type=='open'?!!P.q5:P.a[q.id]!=null)){
+  P.done=true;P.best=Math.max(P.best||0,t.questions.filter(q=>q.type=='mcq'&&P.a[q.id]==q.a).length);
+  if(txReal(t))xp(10,'txt-'+t.id);
+  sfx('fanfare');confetti(50);react(hm(),'celebrate',null,2400);toast('Bravo! Ai citit primul tău text în engleză.');
+ }
+}
+
+/* ===== acțiuni (se adaugă în ACT din h_events.js) ===== */
+const TXACT={
+ txopen(b){const t=TXT(b.dataset.id);if(!t)return;
+  if(!txOpen(t)){sfx('wrong');react(hm(),'encourage',null,1700);toast(`Textul se deschide după Test-minutul Orei ${pad(t.afterHour)}.`);return}
+  S.txo=t.id;TXV.sel=null;TXV.fx=null;sfx('flip');drawReader(t);save();toTop()},
+ txback(){S.txo=null;TXV.sel=null;stopSay();drawTexts();save();toTop()},
+ tw(b){const t=TXT(S.txo);if(!t)return;const i=+b.dataset.i,k=b.dataset.k;
+  if(TXV.sel&&TXV.sel.i===i&&i>=0){TXV.sel=null;txPaint();return}
+  TXV.sel={k,i,s:i>=0?b.textContent:k};sfx('pop');txPaint()},
+ twx(){const i=TXV.sel&&TXV.sel.i;TXV.sel=null;stopSay();txPaint();if(i>=0)document.querySelector(`.tw[data-i="${i}"]`)?.focus({preventScroll:true})},
+ twnew(b){const t=TXT(S.txo);if(!t||!TXV.sel)return;const e=txEntry(TXV.sel.k,t),W=txWords(t),key=e?e.key:TXV.sel.k;
+  if(W[key]){delete W[key];sfx('flip')}else{W[key]={en:TX_PROP.has(key)?cap(key):key=='i'?'I':key.replace(/'/g,'’'),ro:e?e.ro:'',t:t.id,d:today()};sfx('correct');react(hm(),'happy',null,1200)}
+  save();txPaint();$('twb')?.querySelector('.twnew')?.focus({preventScroll:true})},
+ twdel(b){const t=TXT(b.dataset.t)||TXT(S.txo);const W=t?txWords(t):S.words;delete W[b.dataset.k];if(S.words)delete S.words[b.dataset.k];sfx('flip');save();if(S.txo)txPaint();else keepY(drawTexts)},
+ txall(){const t=TXT(S.txo);if(t)txSayAll(t)},
+ txq(){document.getElementById('trq')?.scrollIntoView?.({block:'start',behavior:RMQ.matches?'auto':'smooth'})},
+ txa(b){const t=TXT(S.txo);if(!t)return;const P=TXP(t),q=t.questions.find(x=>x.id==b.dataset.q),j=+b.dataset.j;if(!q||P.a[q.id]!=null)return;
+  P.a[q.id]=j;const ok=j==q.a;TXV.fx={q:q.id,j,c:ok?'pop':'shake'};sfx(ok?'correct':'wrong');react(hm(),ok?'happy':'encourage',null,1300);
+  if(ok&&txReal(t))xp(2,'tq-'+t.id+'-'+q.id);
+  txFinish(t,P);save();txRedraw();TXV.fx=null},
+ txo(){const t=TXT(S.txo);if(!t)return;const P=TXP(t),inp=$('tq5'),v=(inp&&inp.value||'').trim().slice(0,160);
+  if(!v){toast('Scrie întâi expresia, sau apasă „Arată răspunsul”.');inp&&inp.focus();return}
+  const n=txKey(v).replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ');const ok=/how do you say/.test(n);
+  P.q5={v,ok};sfx(ok?'correct':'wrong');react(hm(),ok?'happy':'encourage',null,1300);if(ok&&txReal(t))xp(2,'tq-'+t.id+'-q5');
+  txFinish(t,P);save();txRedraw()},
+ txshow(){const t=TXT(S.txo);if(!t)return;const P=TXP(t);P.q5={v:'',ok:false};sfx('flip');txFinish(t,P);save();txRedraw()},
+ txre(){const t=TXT(S.txo);if(!t)return;const P=TXP(t);P.a={};P.q5=null;sfx('flip');save();txRedraw();TXACT.txq()}
+};
 /* ===== evenimente ===== */
 const toTop=()=>{const m=document.querySelector('main');if(m&&scrollY>m.offsetTop-60)m.scrollIntoView?.({block:'start'})};
 const keepY=fn=>{const y=scrollY;fn();scrollTo(0,y)};
@@ -2759,6 +3323,7 @@ const ACT={
  rstn(){$('rstw').innerHTML='<button id="rst" data-act="reset">Resetează progresul</button>'},
  rsty(){const th=S.theme,sn=S.snd;S=fresh();S.theme=th;S.snd=sn;TMS=null;for(const k in TMP)delete TMP[k];REV=null;lastPts=null;recStop(true);if(REC.url){URL.revokeObjectURL(REC.url);REC.url=null}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}ACT.rstn();refresh();toTop();toast('Progresul a fost șters. O luăm de la Stația 0!')}
 };
+Object.assign(ACT,TXACT);
 document.addEventListener('click',e=>{
  const t=e.target;
  if(!t.closest('.buy'))document.querySelectorAll('.buyp:not([hidden])').forEach(p=>{p.hidden=true;p.parentElement.querySelector('[data-act=buy]')?.setAttribute('aria-expanded','false')});
@@ -2786,7 +3351,8 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.dataset.act=='recnote'){ST().rec.note[ST().rec.tpl]=e.target.value.slice(0,140);save()}else if(e.target.id=='clk'){const ov=grI(lab4.h);lab4.h=+e.target.value;clkPaint();if(grI(lab4.h)!=ov)sfx('tick')}});
 document.addEventListener('keydown',e=>{
- if(e.key=='Escape'){if($('pk').classList.contains('open')){closePocket();return}document.querySelectorAll('.buyp').forEach(p=>p.hidden=true);return}
+ if(e.key=='Escape'){if($('pk').classList.contains('open')){closePocket();return}if(S.tab=='texts'&&TXV.sel){ACT.twx();return}document.querySelectorAll('.buyp').forEach(p=>p.hidden=true);return}
+ if(e.key=='Enter'&&e.target.id=='tq5'){e.preventDefault();ACT.txo();return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  const tg=e.target.tagName;if(tg=='INPUT'||tg=='SELECT'||tg=='TEXTAREA')return;
  if($('pk').classList.contains('open'))return;

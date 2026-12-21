@@ -5,7 +5,7 @@
    Telefoanele vor descărca noua versiune și vor afișa „Versiune nouă · Reîncarcă”.
    Progresul cursantului (localStorage „lamasa-v1”) nu e atins de cache.
    ------------------------------------------------------------------ */
-const CACHE_VERSION = '2026-12-18-v2';
+const CACHE_VERSION = '2026-12-21-v5';
 
 const SHELL = 'lamasa-shell-' + CACHE_VERSION;   // pagina, manifestul, iconițele
 const IMG   = 'lamasa-img-'   + CACHE_VERSION;   // pozele din img/
@@ -16,7 +16,7 @@ const SHELL_FILES = [
  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
  './icons/apple-touch-icon.png', './icons/favicon-32.png'
 ];
-/* pozele căutate de aplicație: exact cheile normalizate din IMG_MAP (119 fișiere).
+/* pozele căutate de aplicație: cheile normalizate din IMG_MAP + copertele din tab-ul Texte (109 fișiere).
    Cele care lipsesc din img/ sunt sărite fără eroare; aplicația arată atunci ilustrația. */
 const IMG_FILES = [
  "./img/hero-banner.jpg", "./img/well.jpg", "./img/i-mean.jpg", "./img/you-know.jpg",
@@ -32,14 +32,11 @@ const IMG_FILES = [
  "./img/from.jpg", "./img/to.jpg", "./img/go.jpg", "./img/come.jpg",
  "./img/be.jpg", "./img/have.jpg", "./img/do.jpg", "./img/eat.jpg",
  "./img/drink.jpg", "./img/read.jpg", "./img/listen.jpg", "./img/sleep.jpg",
- "./img/ing-spelling.jpg", "./img/what-are-you-doing.jpg", "./img/now.jpg", "./img/right-now.jpg",
- "./img/at-the-moment.jpg", "./img/greetings.jpg", "./img/how-are-you.jpg", "./img/nice-to-meet-you.jpg",
- "./img/magic-words.jpg", "./img/jobs.jpg", "./img/workplaces.jpg", "./img/numbers.jpg",
- "./img/age.jpg", "./img/good-morning.jpg", "./img/good-afternoon.jpg", "./img/good-evening.jpg",
- "./img/good-night.jpg", "./img/hello.jpg", "./img/hi.jpg", "./img/goodbye.jpg",
- "./img/bye.jpg", "./img/see-you-tomorrow.jpg", "./img/fine-thanks-and-you.jpg", "./img/what-s-your-name.jpg",
- "./img/please.jpg", "./img/thank-you.jpg", "./img/you-re-welcome.jpg", "./img/sorry.jpg",
- "./img/excuse-me.jpg", "./img/a-teacher.jpg", "./img/a-doctor.jpg", "./img/a-nurse.jpg",
+ "./img/what-are-you-doing.jpg", "./img/now.jpg", "./img/right-now.jpg", "./img/at-the-moment.jpg",
+ "./img/good-morning.jpg", "./img/how-are-you.jpg", "./img/nice-to-meet-you.jpg", "./img/please.jpg",
+ "./img/a-teacher.jpg", "./img/a-nurse.jpg", "./img/good-afternoon.jpg", "./img/good-evening.jpg",
+ "./img/good-night.jpg", "./img/goodbye.jpg", "./img/see-you-tomorrow.jpg", "./img/thank-you.jpg",
+ "./img/you-re-welcome.jpg", "./img/sorry.jpg", "./img/excuse-me.jpg", "./img/a-doctor.jpg",
  "./img/a-driver.jpg", "./img/a-student.jpg", "./img/an-engineer.jpg", "./img/a-manager.jpg",
  "./img/a-cook.jpg", "./img/a-waiter.jpg", "./img/a-builder.jpg", "./img/a-lawyer.jpg",
  "./img/an-accountant.jpg", "./img/big-small.jpg", "./img/old-new.jpg", "./img/cheap-expensive.jpg",
@@ -48,7 +45,8 @@ const IMG_FILES = [
  "./img/old.jpg", "./img/new.jpg", "./img/cheap.jpg", "./img/expensive.jpg",
  "./img/hot.jpg", "./img/cold.jpg", "./img/good.jpg", "./img/bad.jpg",
  "./img/easy.jpg", "./img/difficult.jpg", "./img/than.jpg", "./img/better-the-best.jpg",
- "./img/worse-the-worst.jpg", "./img/two-days-ago.jpg", "./img/a-year-ago.jpg"
+ "./img/worse-the-worst.jpg", "./img/two-days-ago.jpg", "./img/a-year-ago.jpg", "./img/reading-04.gif",
+ "./img/reading-04-cover.jpg"
 ];
 
 /* răspuns curat (unele gazde, precum Cloudflare Pages, redirecționează /index.html → /) */
